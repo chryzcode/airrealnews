@@ -57,31 +57,31 @@ export const Footer: React.FC<FooterProps> = ({
       subtitle: `Direct reporting presence in ${location}`,
       body: (
         <div className="space-y-4">
-          <div className="p-4 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 flex items-start space-x-3">
-            <MapPin className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+          <div className="p-4 bg-neutral-100 dark:bg-neutral-800 rounded-sm border border-neutral-200 dark:border-neutral-700 flex items-start space-x-3">
+            <MapPin className="w-5 h-5 text-wapo-blue shrink-0 mt-0.5" />
             <div>
-              <h5 className="font-bold text-sm text-slate-900 dark:text-white">Headquarters & Bureau Location</h5>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">{location}</p>
+              <h5 className="font-bold text-sm text-neutral-900 dark:text-white">Headquarters & Bureau Location</h5>
+              <p className="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">{location}</p>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200 dark:border-slate-700">
-              <span className="text-[10px] uppercase font-bold text-slate-400">Bureau Chief</span>
-              <p className="font-bold text-slate-900 dark:text-white mt-1">{chief}</p>
+            <div className="p-3 bg-neutral-50 dark:bg-neutral-800/60 rounded-sm border border-neutral-200 dark:border-neutral-700">
+              <span className="text-[10px] uppercase font-bold text-neutral-400">Bureau Chief</span>
+              <p className="font-bold text-neutral-900 dark:text-white mt-1">{chief}</p>
             </div>
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200 dark:border-slate-700">
-              <span className="text-[10px] uppercase font-bold text-slate-400">Secure Dispatch Wire</span>
-              <p className="font-mono text-red-600 font-bold mt-1">{contact}</p>
+            <div className="p-3 bg-neutral-50 dark:bg-neutral-800/60 rounded-sm border border-neutral-200 dark:border-neutral-700">
+              <span className="text-[10px] uppercase font-bold text-neutral-400">Secure Dispatch Wire</span>
+              <p className="font-mono text-wapo-blue font-bold mt-1">{contact}</p>
             </div>
           </div>
 
           <div>
-            <h6 className="font-bold text-xs uppercase tracking-wider text-slate-500 mb-1">Operational Mandate & Beats</h6>
-            <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">{focus}</p>
+            <h6 className="font-bold text-xs uppercase tracking-wider text-neutral-500 mb-1">Operational Mandate & Beats</h6>
+            <p className="text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">{focus}</p>
           </div>
 
-          <div className="p-3 bg-red-50 dark:bg-red-950/30 rounded-lg border border-red-200 dark:border-red-900/50 text-xs text-red-700 dark:text-red-300">
+          <div className="p-3 bg-red-50 dark:bg-red-950/30 rounded-sm border border-red-200 dark:border-red-900/50 text-xs text-red-700 dark:text-red-300">
             <strong>24/7 Verified Ingestion:</strong> All dispatches from this bureau undergo cryptographic transponder and document verification prior to wire publication.
           </div>
         </div>
@@ -98,21 +98,21 @@ export const Footer: React.FC<FooterProps> = ({
       subtitle: 'Guiding principles governing Air Real News global operations',
       body: (
         <div className="space-y-3.5 text-xs">
-          <p className="text-sm font-semibold text-slate-900 dark:text-white leading-relaxed">
+          <p className="text-sm font-semibold text-neutral-900 dark:text-white leading-relaxed">
             Air Real News operates under a strict charter of non-aligned independence, insulated from sovereign pressures, commercial interference, and regional geopolitical blocs.
           </p>
-          <div className="space-y-2 border-l-2 border-red-600 pl-3">
+          <div className="space-y-2 border-l-2 border-wapo-blue pl-3">
             <div>
-              <strong className="text-slate-900 dark:text-white block font-bold">1. Factual Verification:</strong>
-              <span className="text-slate-600 dark:text-slate-300">Airspace telemetry, satellite tracking data, and diplomatic drafts must be cross-verified against primary flight logs and independent radar nodes.</span>
+              <strong className="text-neutral-900 dark:text-white block font-bold">1. Factual Verification:</strong>
+              <span className="text-neutral-600 dark:text-neutral-300">Airspace telemetry, satellite tracking data, and diplomatic drafts must be cross-verified against primary flight logs and independent radar nodes.</span>
             </div>
             <div>
-              <strong className="text-slate-900 dark:text-white block font-bold">2. Protection of Civil Aviation:</strong>
-              <span className="text-slate-600 dark:text-slate-300">The platform holds that the world’s skies are a shared human sanctuary; reporting prioritizes passenger safety, de-escalation, and humanitarian transit corridors.</span>
+              <strong className="text-neutral-900 dark:text-white block font-bold">2. Protection of Civil Aviation:</strong>
+              <span className="text-neutral-600 dark:text-neutral-300">The platform holds that the world’s skies are a shared human sanctuary; reporting prioritizes passenger safety, de-escalation, and humanitarian transit corridors.</span>
             </div>
             <div>
-              <strong className="text-slate-900 dark:text-white block font-bold">3. Separation of Editorial and Commercial:</strong>
-              <span className="text-slate-600 dark:text-slate-300">Commercial sponsors and advertisers have zero influence over newsroom investigations, headlines, or staff commentary.</span>
+              <strong className="text-neutral-900 dark:text-white block font-bold">3. Separation of Editorial and Commercial:</strong>
+              <span className="text-neutral-600 dark:text-neutral-300">Commercial sponsors and advertisers have zero influence over newsroom investigations, headlines, or staff commentary.</span>
             </div>
           </div>
         </div>
@@ -134,26 +134,26 @@ export const Footer: React.FC<FooterProps> = ({
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
-              <span className="font-bold text-slate-900 dark:text-white block">Top Billboard</span>
-              <span className="text-slate-400 text-[11px] block mt-0.5">1200 &times; 180 px</span>
-              <span className="text-red-600 font-mono font-bold text-xs mt-2 block">Premium Hero Position</span>
+            <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-sm border border-neutral-200 dark:border-neutral-700">
+              <span className="font-bold text-neutral-900 dark:text-white block">Top Billboard</span>
+              <span className="text-neutral-400 text-[11px] block mt-0.5">1200 &times; 180 px</span>
+              <span className="text-wapo-blue font-mono font-bold text-xs mt-2 block">Premium Hero Position</span>
             </div>
-            <div className="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
-              <span className="font-bold text-slate-900 dark:text-white block">Sidebar Spotlight</span>
-              <span className="text-slate-400 text-[11px] block mt-0.5">400 &times; 300 px</span>
-              <span className="text-red-600 font-mono font-bold text-xs mt-2 block">High Engagement Beat</span>
+            <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-sm border border-neutral-200 dark:border-neutral-700">
+              <span className="font-bold text-neutral-900 dark:text-white block">Sidebar Spotlight</span>
+              <span className="text-neutral-400 text-[11px] block mt-0.5">400 &times; 300 px</span>
+              <span className="text-wapo-blue font-mono font-bold text-xs mt-2 block">High Engagement Beat</span>
             </div>
-            <div className="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
-              <span className="font-bold text-slate-900 dark:text-white block">In-Feed Native</span>
-              <span className="text-slate-400 text-[11px] block mt-0.5">Full Width Responsive</span>
-              <span className="text-red-600 font-mono font-bold text-xs mt-2 block">Sponsored Briefing</span>
+            <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-sm border border-neutral-200 dark:border-neutral-700">
+              <span className="font-bold text-neutral-900 dark:text-white block">In-Feed Native</span>
+              <span className="text-neutral-400 text-[11px] block mt-0.5">Full Width Responsive</span>
+              <span className="text-wapo-blue font-mono font-bold text-xs mt-2 block">Sponsored Briefing</span>
             </div>
           </div>
 
-          <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-200 dark:border-slate-700">
-            <h6 className="font-bold text-slate-900 dark:text-white mb-1">Direct Campaign Activation</h6>
-            <p className="text-slate-600 dark:text-slate-300">
+          <div className="p-3.5 bg-neutral-50 dark:bg-neutral-800/50 rounded-sm border border-neutral-200 dark:border-neutral-700">
+            <h6 className="font-bold text-neutral-900 dark:text-white mb-1">Direct Campaign Activation</h6>
+            <p className="text-neutral-600 dark:text-neutral-300">
               ARN Staff and authorized commercial reps can deploy ad banners and review live click-through analytics instantly through the internal <strong>Staff Portal & Ads</strong> desk.
             </p>
           </div>
@@ -178,12 +178,12 @@ export const Footer: React.FC<FooterProps> = ({
           <p className="leading-relaxed">
             If you are a commercial airline pilot, air traffic controller, aerospace safety inspector, or sovereign transit official with evidence of airspace violations, transponder manipulation, or safety breaches:
           </p>
-          <div className="bg-slate-900 text-slate-200 p-4 rounded-xl font-mono space-y-2 border border-slate-800 text-[11px]">
+          <div className="bg-neutral-900 text-neutral-200 p-4 rounded-sm font-mono space-y-2 border border-neutral-800 text-[11px]">
             <div>PGP Key Fingerprint: 4E91 B288 9102 AC44 8701 5490 2811 E09A</div>
             <div>Tor SecureDrop: airrealnewsdropradartransit772.onion</div>
             <div>Signal Wire Desk: +41 22 917 8820 (Geneva Desk)</div>
           </div>
-          <p className="text-slate-500 italic">
+          <p className="text-neutral-500 italic">
             ARN journalists will never disclose the identity of verified whistleblowers under any jurisdiction.
           </p>
         </div>
@@ -203,10 +203,10 @@ export const Footer: React.FC<FooterProps> = ({
           <p className="leading-relaxed">
             Air Real News maintains an open, public accountability policy. When factual errors in flight telemetry, aircraft models, or diplomatic attribution occur, they are corrected immediately and noted at the top of the article.
           </p>
-          <div className="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
-            <span className="font-bold text-slate-900 dark:text-white block mb-1">To Submit a Factual Clarification:</span>
-            <p className="text-slate-600 dark:text-slate-300">
-              Email: <strong className="text-red-600 font-mono">corrections@airrealnews.org</strong> with article ID, flight callsign, and verifiable primary source documentation.
+          <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-sm border border-neutral-200 dark:border-neutral-700">
+            <span className="font-bold text-neutral-900 dark:text-white block mb-1">To Submit a Factual Clarification:</span>
+            <p className="text-neutral-600 dark:text-neutral-300">
+              Email: <strong className="text-wapo-blue font-mono">corrections@airrealnews.org</strong> with article ID, flight callsign, and verifiable primary source documentation.
             </p>
           </div>
         </div>
@@ -223,25 +223,25 @@ export const Footer: React.FC<FooterProps> = ({
       subtitle: `Direct satellite transmission parameters across ${orbital}`,
       body: (
         <div className="space-y-4 text-xs font-mono">
-          <div className="p-4 bg-slate-900 text-slate-100 rounded-xl border border-slate-800 space-y-2">
-            <div className="flex justify-between border-b border-slate-800 pb-1.5">
-              <span className="text-slate-400">Orbital Slot</span>
-              <span className="font-bold text-red-400">{orbital}</span>
+          <div className="p-4 bg-neutral-900 text-neutral-100 rounded-sm border border-neutral-800 space-y-2">
+            <div className="flex justify-between border-b border-neutral-800 pb-1.5">
+              <span className="text-neutral-400">Orbital Slot</span>
+              <span className="font-bold text-wapo-blueLight">{orbital}</span>
             </div>
-            <div className="flex justify-between border-b border-slate-800 pb-1.5">
-              <span className="text-slate-400">Downlink Frequency</span>
+            <div className="flex justify-between border-b border-neutral-800 pb-1.5">
+              <span className="text-neutral-400">Downlink Frequency</span>
               <span className="font-bold text-white">{freq}</span>
             </div>
-            <div className="flex justify-between border-b border-slate-800 pb-1.5">
-              <span className="text-slate-400">Polarization / Symbol Rate</span>
+            <div className="flex justify-between border-b border-neutral-800 pb-1.5">
+              <span className="text-neutral-400">Polarization / Symbol Rate</span>
               <span className="font-bold text-white">{pol} / 27500 kSym/s</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-400">Modulation / FEC</span>
+              <span className="text-neutral-400">Modulation / FEC</span>
               <span className="font-bold text-emerald-400">DVB-S2 / 8PSK ({fec})</span>
             </div>
           </div>
-          <p className="text-slate-500 font-sans text-xs">
+          <p className="text-neutral-500 font-sans text-xs">
             Free-To-Air (FTA) unencrypted high-definition transmission available to commercial flight decks, ATC operations rooms, and home satellite receivers worldwide.
           </p>
         </div>
@@ -262,21 +262,21 @@ export const Footer: React.FC<FooterProps> = ({
             Air Real News broadcasts uninterrupted 24/7 coverage and continuous corridor radar displays across all major connected television and mobile platforms.
           </p>
           <div className="grid grid-cols-2 gap-3 font-sans">
-            <div className="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
-              <span className="font-bold text-slate-900 dark:text-white block">Apple TV</span>
-              <span className="text-slate-400 text-[11px]">tvOS App Store &bull; 4K UHD</span>
+            <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-sm border border-neutral-200 dark:border-neutral-700">
+              <span className="font-bold text-neutral-900 dark:text-white block">Apple TV</span>
+              <span className="text-neutral-400 text-[11px]">tvOS App Store &bull; 4K UHD</span>
             </div>
-            <div className="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
-              <span className="font-bold text-slate-900 dark:text-white block">Google TV / Android</span>
-              <span className="text-slate-400 text-[11px]">Play Store &bull; Live Telemetry</span>
+            <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-sm border border-neutral-200 dark:border-neutral-700">
+              <span className="font-bold text-neutral-900 dark:text-white block">Google TV / Android</span>
+              <span className="text-neutral-400 text-[11px]">Play Store &bull; Live Telemetry</span>
             </div>
-            <div className="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
-              <span className="font-bold text-slate-900 dark:text-white block">Roku TV</span>
-              <span className="text-slate-400 text-[11px]">Roku Channel Store</span>
+            <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-sm border border-neutral-200 dark:border-neutral-700">
+              <span className="font-bold text-neutral-900 dark:text-white block">Roku TV</span>
+              <span className="text-neutral-400 text-[11px]">Roku Channel Store</span>
             </div>
-            <div className="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
-              <span className="font-bold text-slate-900 dark:text-white block">Amazon Fire TV</span>
-              <span className="text-slate-400 text-[11px]">Amazon Appstore</span>
+            <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-sm border border-neutral-200 dark:border-neutral-700">
+              <span className="font-bold text-neutral-900 dark:text-white block">Amazon Fire TV</span>
+              <span className="text-neutral-400 text-[11px]">Amazon Appstore</span>
             </div>
           </div>
         </div>
@@ -341,33 +341,33 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-slate-950 text-gray-300 border-t border-slate-800 pt-14 pb-8 transition-colors">
+    <footer className="bg-neutral-100 dark:bg-wapo-night text-neutral-700 dark:text-gray-300 border-t border-neutral-200 dark:border-wapo-nightRule pt-14 pb-8 transition-colors">
       <div className="max-w-7xl mx-auto px-4">
         
         {/* Top Newsletter & Network Mission Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-slate-800 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-neutral-200 dark:border-neutral-800 items-center">
           
           <div className="lg:col-span-7">
             <div className="flex items-center space-x-3 mb-3">
-              <div className="w-9 h-9 bg-red-600 rounded-lg flex items-center justify-center text-white font-black">
+              <div className="w-9 h-9 bg-neutral-900 rounded-sm flex items-center justify-center text-white font-bold">
                 ARN
               </div>
-              <span className="text-2xl font-black text-white tracking-wider uppercase font-sans">
-                AIR REAL NEWS
+              <span className="font-headline text-2xl font-bold text-neutral-900 dark:text-white tracking-tight">
+                Air Real News
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-400 max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-xl leading-relaxed">
               Air Real News (ARN) is an independent international broadcast and digital news organization. We provide verified reporting on civil aviation, international airspace corridors, planetary science, sovereign defense, and frontline global developments.
             </p>
           </div>
 
           {/* Newsletter Box */}
-          <div className="lg:col-span-5 bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
-            <h4 className="text-xs font-black uppercase tracking-wider text-red-500 mb-1 flex items-center space-x-1.5">
-              <Mail className="w-4 h-4 text-red-500" />
+          <div className="lg:col-span-5 bg-white dark:bg-neutral-900 p-5 rounded-sm border border-neutral-200 dark:border-neutral-800">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-wapo-blue mb-1 flex items-center space-x-1.5">
+              <Mail className="w-4 h-4 text-wapo-blue" />
               <span>Subscribe to The Air Real Dispatch</span>
             </h4>
-            <p className="text-xs text-slate-400 mb-3">
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-3">
               Morning intelligence briefing on global airspace, defense corridors, and verified world wire dispatches.
             </p>
 
@@ -384,11 +384,11 @@ export const Footer: React.FC<FooterProps> = ({
                   placeholder="Enter your work email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                  className="flex-1 bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 rounded-sm px-3.5 py-2 text-xs text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-wapo-blue"
                 />
                 <button
                   type="submit"
-                  className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-xs font-black flex items-center space-x-1 transition-colors"
+                  className="bg-wapo-blue hover:bg-wapo-blueDark text-white px-4 py-2 rounded-sm text-xs font-bold flex items-center space-x-1 transition-colors"
                 >
                   <span>Subscribe</span>
                   <Send className="w-3 h-3 ml-1" />
@@ -400,19 +400,19 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bureau Locations & Interactive Navigation Matrix */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 py-10 border-b border-slate-800 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 py-10 border-b border-neutral-200 dark:border-neutral-800 text-xs">
           
           {/* 1. NEWSROOM BUREAUS (Interactive Dossiers) */}
           <div>
-            <h5 className="font-black uppercase tracking-wider text-white mb-3 text-[11px] text-red-500 flex items-center space-x-1">
-              <MapPin className="w-3 h-3 text-red-500" />
+            <h5 className="font-bold uppercase tracking-wider text-neutral-900 dark:text-white mb-3 text-[11px] text-wapo-blue flex items-center space-x-1">
+              <MapPin className="w-3 h-3 text-wapo-blue" />
               <span>Newsroom Bureaus</span>
             </h5>
-            <ul className="space-y-2 text-slate-400">
+            <ul className="space-y-2 text-neutral-600 dark:text-neutral-400">
               <li>
                 <button
                   onClick={() => handleOpenBureau('London', 'Farnborough Aerospace Park & Westminster Press Gallery', 'Marcus Sterling', 'Aviation security, defense acquisitions, and transatlantic flight corridors.', 'london-desk@airrealnews.org')}
-                  className="hover:text-white hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   London (Farnborough / Westminster)
                 </button>
@@ -420,7 +420,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => handleOpenBureau('Geneva', 'Palais des Nations & ICAO Transit Liaison Centre', 'Elena Vance', 'Multilateral airspace treaties, demilitarized humanitarian flight paths, and UN transit law.', 'geneva-desk@airrealnews.org')}
-                  className="hover:text-white hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Geneva (Palais des Nations)
                 </button>
@@ -428,7 +428,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => handleOpenBureau('Washington, D.C.', 'National Press Building & FAA Briefing Desk', 'David Thorne', 'North American civil airspace safety, aerospace industrial policy, and regulatory accords.', 'dc-desk@airrealnews.org')}
-                  className="hover:text-white hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Washington, D.C. (National Press)
                 </button>
@@ -436,7 +436,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => handleOpenBureau('Brussels', 'European Transport Bureau & Eurocontrol Liaison', 'Julian Croft', 'Cross-border radar verification, transponder cryptography, and illicit cargo sanctions.', 'brussels-desk@airrealnews.org')}
-                  className="hover:text-white hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Brussels (EU Transport Bureau)
                 </button>
@@ -444,7 +444,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => handleOpenBureau('Singapore', 'Changi Aviation Hub & Asia-Pacific Radar Node', 'Priya Nair', 'Pacific flight corridors, sustainable aviation fuels (SAF), and high-altitude jet streams.', 'singapore-desk@airrealnews.org')}
-                  className="hover:text-white hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Singapore (Changi Aviation Hub)
                 </button>
@@ -452,7 +452,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => handleOpenBureau('Nairobi', 'East Africa Aviation Safety Hub', 'Amara Diop', 'Central and East African civilian airspace corridors and humanitarian relief logistics.', 'nairobi-desk@airrealnews.org')}
-                  className="hover:text-white hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Nairobi (East Africa Desk)
                 </button>
@@ -462,14 +462,14 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* 2. EDITORIAL BEATS (Instant Category Filtering) */}
           <div>
-            <h5 className="font-black uppercase tracking-wider text-white mb-3 text-[11px] text-red-500">
+            <h5 className="font-bold uppercase tracking-wider text-neutral-900 dark:text-white mb-3 text-[11px] text-wapo-blue">
               Editorial Beats
             </h5>
-            <ul className="space-y-2 text-slate-400">
+            <ul className="space-y-2 text-neutral-600 dark:text-neutral-400">
               <li>
                 <button
                   onClick={() => onSelectCategory('National')}
-                  className="hover:text-red-400 hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Nigeria National Desk
                 </button>
@@ -477,7 +477,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onSelectCategory('Air & Aerospace')}
-                  className="hover:text-red-400 hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Air & Aerospace Corridors
                 </button>
@@ -485,7 +485,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onSelectCategory('Defense & Security')}
-                  className="hover:text-red-400 hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Defense & Satellite Sovereignty
                 </button>
@@ -493,7 +493,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onSelectCategory('Climate & Tech')}
-                  className="hover:text-red-400 hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Climate & Atmospheric Dynamics
                 </button>
@@ -501,7 +501,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onSelectCategory('Geopolitics')}
-                  className="hover:text-red-400 hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Global Geopolitics
                 </button>
@@ -509,7 +509,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onSelectCategory('Economy')}
-                  className="hover:text-red-400 hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Aviation Economy & Markets
                 </button>
@@ -517,7 +517,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onSelectCategory('Investigation')}
-                  className="hover:text-red-400 hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Forensic Investigations
                 </button>
@@ -527,33 +527,33 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* 3. BROADCASTING CHANNELS (Active View Triggers) */}
           <div>
-            <h5 className="font-black uppercase tracking-wider text-white mb-3 text-[11px] text-red-500 flex items-center space-x-1">
-              <Tv className="w-3 h-3 text-red-500" />
+            <h5 className="font-bold uppercase tracking-wider text-neutral-900 dark:text-white mb-3 text-[11px] text-wapo-blue flex items-center space-x-1">
+              <Tv className="w-3 h-3 text-wapo-blue" />
               <span>Broadcasting Channels</span>
             </h5>
-            <ul className="space-y-2 text-slate-400">
+            <ul className="space-y-2 text-neutral-600 dark:text-neutral-400">
               <li>
                 <button
                   onClick={onOpenLiveBroadcast}
-                  className="text-white hover:text-red-400 font-bold flex items-center space-x-1 transition-colors"
+                  className="text-neutral-900 dark:text-white hover:text-wapo-blue font-bold flex items-center space-x-1 transition-colors"
                 >
-                  <Tv className="w-3 h-3 text-red-500" />
+                  <Tv className="w-3 h-3 text-wapo-blue" />
                   <span>ARN Live 24/7 TV Stream</span>
                 </button>
               </li>
               <li>
                 <button
                   onClick={onOpenLiveBroadcast}
-                  className="hover:text-white flex items-center space-x-1 transition-colors"
+                  className="hover:text-wapo-blue flex items-center space-x-1 transition-colors"
                 >
-                  <Radio className="w-3 h-3 text-slate-400" />
+                  <Radio className="w-3 h-3 text-neutral-500 dark:text-neutral-400" />
                   <span>Air Real Podcasts & Audio</span>
                 </button>
               </li>
               <li>
                 <button
                   onClick={onScrollToRadar}
-                  className="hover:text-red-400 text-left transition-colors flex items-center space-x-1"
+                  className="hover:text-wapo-blue text-left transition-colors flex items-center space-x-1"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping inline-block" />
                   <span>Corridor Telemetry Monitor</span>
@@ -562,7 +562,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={onOpenLiveBroadcast}
-                  className="hover:text-white text-left transition-colors"
+                  className="hover:text-wapo-blue text-left transition-colors"
                 >
                   The Strategic Stream
                 </button>
@@ -570,7 +570,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onSelectCategory('Investigation')}
-                  className="hover:text-white text-left transition-colors"
+                  className="hover:text-wapo-blue text-left transition-colors"
                 >
                   Fault Lines Aerospace Docs
                 </button>
@@ -580,15 +580,15 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* 4. STANDARDS & ADVERTISING (Interactive Policies & CMS) */}
           <div>
-            <h5 className="font-black uppercase tracking-wider text-white mb-3 text-[11px] text-red-500 flex items-center space-x-1">
-              <Shield className="w-3 h-3 text-red-500" />
+            <h5 className="font-bold uppercase tracking-wider text-neutral-900 dark:text-white mb-3 text-[11px] text-wapo-blue flex items-center space-x-1">
+              <Shield className="w-3 h-3 text-wapo-blue" />
               <span>Standards & Advertising</span>
             </h5>
-            <ul className="space-y-2 text-slate-400">
+            <ul className="space-y-2 text-neutral-600 dark:text-neutral-400">
               <li>
                 <button
                   onClick={handleOpenCharter}
-                  className="hover:text-white hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   ARN Editorial Independence Charter
                 </button>
@@ -596,7 +596,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={handleOpenAdGuidelines}
-                  className="hover:text-white hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Commercial Advertising Guidelines
                 </button>
@@ -604,7 +604,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={handleOpenSourceProtection}
-                  className="hover:text-white hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Source Anonymity Protocol
                 </button>
@@ -612,7 +612,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={handleOpenCorrections}
-                  className="hover:text-white hover:underline text-left transition-colors"
+                  className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Corrections & Retractions Policy
                 </button>
@@ -620,7 +620,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={onOpenCMS}
-                  className="text-red-400 hover:text-red-300 font-bold hover:underline flex items-center space-x-1 transition-colors"
+                  className="text-wapo-blue hover:text-wapo-blueDark font-bold hover:underline flex items-center space-x-1 transition-colors"
                 >
                   <Megaphone className="w-3 h-3" />
                   <span>Staff News & Ad Console</span>
@@ -631,39 +631,39 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* 5. BROADCAST TRANSPONDERS & APPS (Interactive Downlink Guides) */}
           <div>
-            <h5 className="font-black uppercase tracking-wider text-white mb-3 text-[11px] text-red-500 flex items-center space-x-1">
-              <Satellite className="w-3 h-3 text-red-500" />
+            <h5 className="font-bold uppercase tracking-wider text-neutral-900 dark:text-white mb-3 text-[11px] text-wapo-blue flex items-center space-x-1">
+              <Satellite className="w-3 h-3 text-wapo-blue" />
               <span>Broadcast Transponders</span>
             </h5>
-            <div className="text-[11px] text-slate-400 space-y-2 font-mono">
+            <div className="text-[11px] text-neutral-600 dark:text-neutral-400 space-y-2 font-mono">
               <div>
                 <button
                   onClick={() => handleOpenTransponders('ASTRA 2E', '28.2° East', '11.914 GHz', 'Horizontal', '3/4')}
-                  className="text-white hover:text-red-400 font-bold hover:underline text-left block"
+                  className="text-neutral-900 dark:text-white hover:text-wapo-blue font-bold hover:underline text-left block"
                 >
                   ASTRA 2E / 28.2E &bull; DVB-S2
                 </button>
-                <p className="text-[10px] text-slate-500">11.914 H / 27500</p>
+                <p className="text-[10px] text-neutral-500 dark:text-neutral-500">11.914 H / 27500</p>
               </div>
 
               <div>
                 <button
                   onClick={() => handleOpenTransponders('EUTELSAT 10B', '10.0° East', '11.222 GHz', 'Vertical', '5/6')}
-                  className="text-white hover:text-red-400 font-bold hover:underline text-left block mt-2"
+                  className="text-neutral-900 dark:text-white hover:text-wapo-blue font-bold hover:underline text-left block mt-2"
                 >
                   EUTELSAT 10B &bull; Aviation Feeds
                 </button>
-                <p className="text-[10px] text-slate-500">11.222 V / 27500</p>
+                <p className="text-[10px] text-neutral-500 dark:text-neutral-500">11.222 V / 27500</p>
               </div>
 
               <div>
                 <button
                   onClick={handleOpenOTTApps}
-                  className="text-red-400 hover:text-red-300 font-bold hover:underline text-left block mt-2"
+                  className="text-wapo-blue hover:text-wapo-blueDark font-bold hover:underline text-left block mt-2"
                 >
                   DIGITAL / OTT APPS
                 </button>
-                <p className="text-[10px] text-slate-500">Apple TV, Google TV, Roku</p>
+                <p className="text-[10px] text-neutral-500 dark:text-neutral-500">Apple TV, Google TV, Roku</p>
               </div>
             </div>
           </div>
@@ -671,27 +671,27 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom Bar: Interactive Legal Links */}
-        <div className="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
           <div className="flex flex-wrap items-center space-x-4">
             <p>&copy; {new Date().getFullYear()} Air Real News (ARN) Media Network. All global rights reserved.</p>
             <span className="hidden sm:inline">&bull;</span>
             <button
               onClick={() => handleOpenLegal('privacy')}
-              className="hover:text-red-400 hover:underline transition-colors"
+              className="hover:text-wapo-blue hover:underline transition-colors"
             >
               Privacy Policy
             </button>
             <span>&bull;</span>
             <button
               onClick={() => handleOpenLegal('terms')}
-              className="hover:text-red-400 hover:underline transition-colors"
+              className="hover:text-wapo-blue hover:underline transition-colors"
             >
               Terms of Use
             </button>
             <span>&bull;</span>
             <button
               onClick={() => handleOpenLegal('adTerms')}
-              className="hover:text-red-400 hover:underline transition-colors"
+              className="hover:text-wapo-blue hover:underline transition-colors"
             >
               Advertising Terms
             </button>
@@ -699,7 +699,7 @@ export const Footer: React.FC<FooterProps> = ({
 
           <button
             onClick={scrollToTop}
-            className="flex items-center space-x-1.5 text-slate-400 hover:text-white transition-colors bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800"
+            className="flex items-center space-x-1.5 text-neutral-600 dark:text-neutral-400 hover:text-wapo-blue transition-colors bg-white dark:bg-neutral-900 px-3 py-1.5 rounded-sm border border-neutral-200 dark:border-neutral-800"
           >
             <span>Back to Top</span>
             <ArrowUp className="w-3.5 h-3.5" />

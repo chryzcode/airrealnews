@@ -38,12 +38,12 @@ export const LiveBroadcastModal: React.FC<LiveBroadcastModalProps> = ({ onClose 
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/90 backdrop-blur-md flex justify-center items-center p-2 sm:p-4 md:p-6 animate-fadeIn">
-      <div className="bg-slate-950 w-full max-w-6xl rounded-2xl overflow-hidden shadow-2xl border border-slate-800 flex flex-col h-[90vh]">
+      <div className="bg-neutral-950 w-full max-w-6xl rounded-sm overflow-hidden shadow-2xl border border-neutral-800 flex flex-col h-[90vh]">
         
         {/* Modal Header */}
-        <div className="bg-slate-900 px-5 py-3 border-b border-slate-800 flex items-center justify-between text-white">
+        <div className="bg-neutral-900 px-5 py-3 border-b border-neutral-800 flex items-center justify-between text-white">
           <div className="flex items-center space-x-3">
-            <span className="flex items-center space-x-1.5 bg-red-600 text-white text-[11px] font-black uppercase px-2.5 py-0.5 rounded tracking-wider">
+            <span className="flex items-center space-x-1.5 bg-red-600 text-white text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-sm tracking-wider">
               <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
               <span>LIVE TRANSMISSION</span>
             </span>
@@ -54,13 +54,13 @@ export const LiveBroadcastModal: React.FC<LiveBroadcastModalProps> = ({ onClose 
 
           <div className="flex items-center space-x-3">
             {/* Bureau Switcher */}
-            <div className="hidden md:flex items-center space-x-1 bg-slate-800 p-1 rounded-lg text-xs">
+            <div className="hidden md:flex items-center space-x-1 bg-neutral-800 p-1 rounded-sm text-xs">
               {bureaus.map((b) => (
                 <button
                   key={b}
                   onClick={() => setActiveBureau(b)}
-                  className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors ${
-                    activeBureau === b ? 'bg-red-600 text-white shadow' : 'text-slate-400 hover:text-white'
+                  className={`px-2.5 py-1 rounded-sm text-[11px] font-bold transition-colors ${
+                    activeBureau === b ? 'bg-wapo-blue text-white' : 'text-neutral-400 hover:text-white'
                   }`}
                 >
                   {b.split(' ')[0]}
@@ -70,7 +70,7 @@ export const LiveBroadcastModal: React.FC<LiveBroadcastModalProps> = ({ onClose 
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors"
+              className="p-1.5 rounded-sm bg-neutral-800 text-neutral-400 hover:text-white hover:bg-neutral-700 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -93,36 +93,36 @@ export const LiveBroadcastModal: React.FC<LiveBroadcastModalProps> = ({ onClose 
                 playsInline
               />
 
-              <div className="absolute top-4 left-4 bg-slate-900/80 backdrop-blur-sm border border-slate-700 px-3 py-1.5 rounded-lg text-xs text-white flex items-center space-x-2">
+              <div className="absolute top-4 left-4 bg-neutral-900/80 backdrop-blur-sm border border-neutral-700 px-3 py-1.5 rounded-sm text-xs text-white flex items-center space-x-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 <span className="font-mono text-white font-bold">{activeBureau}</span>
-                <span className="text-slate-400">| 1080p Ultra HD</span>
+                <span className="text-neutral-400">| 1080p Ultra HD</span>
               </div>
             </div>
 
             {/* Lower third banner */}
-            <div className="bg-slate-900 border-t border-slate-800 p-3 text-white flex items-center justify-between text-xs">
+            <div className="bg-neutral-900 border-t border-neutral-800 p-3 text-white flex items-center justify-between text-xs">
               <div className="flex items-center space-x-3 overflow-hidden">
-                <span className="bg-red-600 text-white font-black px-2 py-0.5 rounded text-[10px] tracking-wider uppercase shrink-0">
+                <span className="bg-wapo-blue text-white font-bold px-2 py-0.5 rounded-sm text-[10px] tracking-wider uppercase shrink-0">
                   SPECIAL REPORT
                 </span>
                 <span className="font-bold truncate text-gray-200">
                   Global Airspace Accord Signed: Full Live Analysis from ARN London Bureau
                 </span>
               </div>
-              <div className="flex items-center space-x-2 text-slate-400 shrink-0 ml-3">
-                <Users className="w-3.5 h-3.5 text-red-500" />
+              <div className="flex items-center space-x-2 text-neutral-400 shrink-0 ml-3">
+                <Users className="w-3.5 h-3.5 text-wapo-blueLight" />
                 <span className="font-mono text-[11px] font-bold">28,940 watching</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Live Chat & Schedule Tabs */}
-          <div className="lg:col-span-4 bg-slate-900 border-l border-slate-800 flex flex-col justify-between h-full">
+          <div className="lg:col-span-4 bg-neutral-900 border-l border-neutral-800 flex flex-col justify-between h-full">
             
-            <div className="p-3 border-b border-slate-800 flex items-center justify-between text-xs text-white">
+            <div className="p-3 border-b border-neutral-800 flex items-center justify-between text-xs text-white">
               <div className="flex items-center space-x-2 font-bold">
-                <MessageCircle className="w-4 h-4 text-red-500" />
+                <MessageCircle className="w-4 h-4 text-wapo-blueLight" />
                 <span>Global Viewer Room</span>
               </div>
               <span className="text-[10px] text-emerald-400 font-mono">MODERATED LIVE</span>
@@ -130,9 +130,9 @@ export const LiveBroadcastModal: React.FC<LiveBroadcastModalProps> = ({ onClose 
 
             <div className="p-4 flex-1 overflow-y-auto space-y-3">
               {chatMessages.map((msg, i) => (
-                <div key={i} className="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800 text-xs">
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 mb-1">
-                    <span className="font-bold text-red-400">{msg.user}</span>
+                <div key={i} className="bg-neutral-950/70 p-2.5 rounded-sm border border-neutral-800 text-xs">
+                  <div className="flex items-center justify-between text-[10px] text-neutral-400 mb-1">
+                    <span className="font-bold text-wapo-blueLight">{msg.user}</span>
                     <span className="font-mono">{msg.time}</span>
                   </div>
                   <p className="text-gray-200 leading-relaxed">{msg.text}</p>
@@ -140,17 +140,17 @@ export const LiveBroadcastModal: React.FC<LiveBroadcastModalProps> = ({ onClose 
               ))}
             </div>
 
-            <form onSubmit={handleSendChat} className="p-3 border-t border-slate-800 bg-slate-950 flex items-center space-x-2">
+            <form onSubmit={handleSendChat} className="p-3 border-t border-neutral-800 bg-neutral-950 flex items-center space-x-2">
               <input
                 type="text"
                 placeholder="Share your analysis..."
                 value={newChatText}
                 onChange={(e) => setNewChatText(e.target.value)}
-                className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-red-600"
+                className="flex-1 bg-neutral-900 border border-neutral-700 rounded-sm px-3 py-2 text-xs text-white placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-wapo-blue"
               />
               <button
                 type="submit"
-                className="bg-red-600 text-white p-2 rounded-lg hover:bg-red-700 transition-colors font-bold"
+                className="bg-wapo-blue text-white p-2 rounded-sm hover:bg-wapo-blueDark transition-colors font-bold"
               >
                 <Send className="w-3.5 h-3.5" />
               </button>

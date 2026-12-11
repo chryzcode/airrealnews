@@ -45,33 +45,33 @@ export const AirRadarWidget: React.FC = () => {
   const activeFlight = selectedFlight || flights[0];
 
   return (
-    <section id="arn-corridor-radar" className="mb-12 bg-slate-950 text-white rounded-2xl overflow-hidden border border-slate-800 shadow-xl transition-all duration-500">
+    <section id="arn-corridor-radar" className="mb-12 bg-neutral-950 text-white rounded-sm overflow-hidden border border-neutral-800 transition-all duration-500">
       {/* Top Bar */}
-      <div className="bg-slate-900 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-neutral-900 px-6 py-4 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-sm bg-wapo-blue flex items-center justify-center">
             <Plane className="w-4 h-4 text-white" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <h3 className="font-extrabold text-base tracking-wide text-white font-sans uppercase">
-                ARN Global Airspace & Corridor Radar
+              <h3 className="font-bold text-base tracking-wide text-white font-sans uppercase">
+                ARN Global Airspace &amp; Corridor Radar
               </h3>
-              <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-black uppercase px-2 py-0.5 rounded font-mono">
+              <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold uppercase px-2 py-0.5 rounded font-mono">
                 LIVE TELEMETRY
               </span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-neutral-400">
               Civilian Flight Deconfliction & Satellite Transponder Surveillance Desk
             </p>
           </div>
         </div>
 
         <div className="flex items-center space-x-3 text-xs">
-          <span className="text-slate-400 font-mono hidden sm:inline">{lastRefreshed}</span>
+          <span className="text-neutral-400 font-mono hidden sm:inline">{lastRefreshed}</span>
           <button
             onClick={loadTelemetry}
-            className="flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors"
+            className="flex items-center space-x-1.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 px-3 py-1.5 rounded-sm border border-neutral-700 transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-red-500' : ''}`} />
             <span>Poll Backend</span>
@@ -84,9 +84,9 @@ export const AirRadarWidget: React.FC = () => {
         
         {/* Flight List */}
         <div className="lg:col-span-5 space-y-3">
-          <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between font-mono">
+          <div className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider mb-2 flex items-center justify-between font-mono">
             <span>Tracked High-Altitude Flights:</span>
-            <span className="text-red-500 font-bold">{flights.length} ACTIVE CHANNELS</span>
+            <span className="text-wapo-blueLight font-bold">{flights.length} ACTIVE CHANNELS</span>
           </div>
 
           {flights.map((flight) => {
@@ -95,18 +95,18 @@ export const AirRadarWidget: React.FC = () => {
               <div
                 key={flight.flight}
                 onClick={() => setSelectedFlight(flight)}
-                className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
+                className={`p-3.5 rounded-sm border cursor-pointer transition-all ${
                   isSelected
-                    ? 'bg-slate-900 border-red-600 shadow-md ring-1 ring-red-600/30'
-                    : 'bg-slate-900/40 border-slate-800 hover:border-slate-700'
+                    ? 'bg-neutral-900 border-wapo-blueLight ring-1 ring-wapo-blueLight/30'
+                    : 'bg-neutral-900/40 border-neutral-800 hover:border-neutral-700'
                 }`}
               >
                 <div className="flex items-center justify-between text-xs mb-1 font-mono">
                   <span className="font-bold text-white flex items-center space-x-1.5">
-                    <Plane className="w-3.5 h-3.5 text-red-500" />
+                    <Plane className="w-3.5 h-3.5 text-wapo-blueLight" />
                     <span>{flight.flight}</span>
                   </span>
-                  <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded ${
+                  <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
                     flight.status === 'Protected Corridor'
                       ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
                       : 'bg-blue-950 text-blue-400 border border-blue-800'
@@ -115,9 +115,9 @@ export const AirRadarWidget: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-slate-400">
-                  <span className="text-slate-300 font-semibold">{flight.airline}</span>
-                  <span className="font-mono font-bold text-slate-200">{flight.route}</span>
+                <div className="flex items-center justify-between text-xs text-neutral-400">
+                  <span className="text-neutral-300 font-semibold">{flight.airline}</span>
+                  <span className="font-mono font-bold text-neutral-200">{flight.route}</span>
                 </div>
               </div>
             );
@@ -125,12 +125,12 @@ export const AirRadarWidget: React.FC = () => {
         </div>
 
         {/* Detailed Telemetry Console */}
-        <div className="lg:col-span-7 bg-slate-900/80 rounded-xl p-5 border border-slate-800 flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-neutral-900/80 rounded-sm p-5 border border-neutral-800 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+            <div className="flex items-center justify-between border-b border-neutral-800 pb-3 mb-4">
               <div className="flex items-center space-x-2">
-                <Navigation className="w-4 h-4 text-red-500" />
-                <span className="font-mono text-xs font-black text-white">
+                <Navigation className="w-4 h-4 text-wapo-blueLight" />
+                <span className="font-mono text-xs font-bold text-white">
                   TRANSPONDER DOSSIER: {activeFlight.flight}
                 </span>
               </div>
@@ -140,50 +140,50 @@ export const AirRadarWidget: React.FC = () => {
               </span>
             </div>
 
-            <h4 className="text-xl font-black text-white mb-1">
+            <h4 className="text-xl font-bold text-white mb-1 font-serif">
               {activeFlight.airline} &bull; {activeFlight.aircraft}
             </h4>
-            <p className="text-xs text-red-400 font-mono mb-4">
+            <p className="text-xs text-wapo-blueLight font-mono mb-4">
               Routing: {activeFlight.route} &bull; Corridor: {activeFlight.corridor}
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4">
-              <div className="bg-slate-950 p-3 rounded-lg border border-slate-800">
-                <div className="text-[10px] text-slate-400 uppercase font-bold">Altitude</div>
+              <div className="bg-neutral-950 p-3 rounded-sm border border-neutral-800">
+                <div className="text-[10px] text-neutral-400 uppercase font-bold">Altitude</div>
                 <div className="text-xs sm:text-sm font-mono font-bold text-white mt-0.5">
                   {activeFlight.altitude}
                 </div>
               </div>
 
-              <div className="bg-slate-950 p-3 rounded-lg border border-slate-800">
-                <div className="text-[10px] text-slate-400 uppercase font-bold">Cruising Speed</div>
+              <div className="bg-neutral-950 p-3 rounded-sm border border-neutral-800">
+                <div className="text-[10px] text-neutral-400 uppercase font-bold">Cruising Speed</div>
                 <div className="text-xs sm:text-sm font-mono font-bold text-white mt-0.5">
                   {activeFlight.speed}
                 </div>
               </div>
 
-              <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 col-span-2 sm:col-span-1">
-                <div className="text-[10px] text-slate-400 uppercase font-bold">Squawk Code</div>
+              <div className="bg-neutral-950 p-3 rounded-sm border border-neutral-800 col-span-2 sm:col-span-1">
+                <div className="text-[10px] text-neutral-400 uppercase font-bold">Squawk Code</div>
                 <div className="text-xs sm:text-sm font-mono font-bold text-emerald-400 mt-0.5">
                   {activeFlight.squawk}
                 </div>
               </div>
             </div>
 
-            <div className="bg-slate-950 p-3.5 rounded-lg border border-slate-800 text-xs text-slate-300 leading-relaxed">
-              <span className="text-red-500 font-bold uppercase text-[10px] tracking-wider block mb-1">
+            <div className="bg-neutral-950 p-3.5 rounded-sm border border-neutral-800 text-xs text-neutral-300 leading-relaxed">
+              <span className="text-wapo-blueLight font-bold uppercase text-[10px] tracking-wider block mb-1">
                 Airspace Corridor Directive:
               </span>
               Aircraft cleared for demilitarized commercial transit with synchronized real-time radar pinging to Vienna and Eurocontrol safety nodes. Immunity verified under the Geneva Protocols.
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <div className="mt-4 pt-3 border-t border-neutral-800 flex items-center justify-between text-xs text-neutral-400">
             <span className="flex items-center space-x-1.5 font-mono text-[11px]">
-              <Radio className="w-3.5 h-3.5 text-red-500" />
+              <Radio className="w-3.5 h-3.5 text-wapo-blueLight" />
               <span>Direct Link: Air Real News Telemetry Node</span>
             </span>
-            <span className="text-slate-300 font-bold text-[11px]">Zero Incidents Reported</span>
+            <span className="text-neutral-300 font-bold text-[11px]">Zero Incidents Reported</span>
           </div>
         </div>
 

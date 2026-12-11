@@ -329,22 +329,22 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex justify-center items-center p-3 sm:p-6 animate-fadeIn">
-      <div className="bg-white dark:bg-slate-900 w-full max-w-5xl rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-slate-800 flex flex-col max-h-[92vh]">
+      <div className="bg-white dark:bg-neutral-900 w-full max-w-5xl rounded-sm overflow-hidden shadow-sm border border-neutral-200 dark:border-neutral-800 flex flex-col max-h-[92vh]">
         
         {/* Header Bar */}
-        <div className="bg-slate-950 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 text-white">
+        <div className="bg-wapo-cream dark:bg-neutral-950 px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-3 text-neutral-900 dark:text-white">
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center font-black text-sm">
+            <div className="w-8 h-8 rounded-sm bg-wapo-blue flex items-center justify-center font-bold text-sm text-white">
               ARN
             </div>
             <div>
-              <h3 className="font-extrabold text-base tracking-wide flex items-center space-x-2">
+              <h3 className="font-headline font-bold text-lg flex items-center space-x-2">
                 <span>Air Real News Newsroom Operations</span>
-                <span className="bg-red-600/30 text-red-400 text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-red-500/30">
+                <span className="bg-wapo-blue/10 dark:bg-wapo-blue/20 text-wapo-blue dark:text-wapo-blueLight text-[10px] uppercase font-bold px-1.5 py-0.5 rounded-sm border border-wapo-blue/30">
                   {currentUser.role.toUpperCase()} CONSOLE
                 </span>
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                 Editorial Control, Live Telemetry Flash, Commercial Ads & Staff Management
               </p>
             </div>
@@ -352,17 +352,17 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
 
           {/* User Session pill */}
           <div className="flex items-center space-x-3 text-xs font-mono">
-            <div className="bg-slate-900 border border-slate-800 px-3 py-1 rounded-lg flex items-center space-x-2">
+            <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-3 py-1 rounded-sm flex items-center space-x-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="text-slate-300 font-bold">{currentUser.name}</span>
-              <span className="text-slate-500 text-[10px]">({currentUser.username})</span>
+              <span className="text-neutral-800 dark:text-neutral-300 font-bold">{currentUser.name}</span>
+              <span className="text-neutral-500 dark:text-neutral-500 text-[10px]">({currentUser.username})</span>
             </div>
             <button
               onClick={() => {
                 onLogout();
                 onClose();
               }}
-              className="flex items-center space-x-1 bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white px-2.5 py-1 rounded-lg transition-colors"
+              className="flex items-center space-x-1 bg-wapo-blue/10 dark:bg-wapo-blue/20 hover:bg-wapo-blue text-wapo-blue dark:text-wapo-blueLight hover:text-white px-2.5 py-1 rounded-sm transition-colors"
               title="Sign Out"
             >
               <LogOut className="w-3.5 h-3.5" />
@@ -370,7 +370,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
             </button>
             <button
               onClick={onClose}
-              className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="p-1 rounded-sm text-neutral-500 hover:text-neutral-900 hover:bg-neutral-200 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -388,13 +388,13 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
         )}
 
         {/* Tab Switcher */}
-        <div className="flex border-b border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-950 px-6 pt-2 space-x-6 overflow-x-auto text-xs">
+        <div className="flex border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 px-6 pt-2 space-x-6 overflow-x-auto text-xs">
           <button
             onClick={() => setActiveTab('articles')}
             className={`pb-3 font-bold uppercase tracking-wider flex items-center space-x-2 border-b-2 transition-colors ${
               activeTab === 'articles'
-                ? 'border-red-600 text-red-600 font-extrabold'
-                : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                ? 'border-wapo-blue text-wapo-blue font-bold'
+                : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
             }`}
           >
             <PenTool className="w-4 h-4" />
@@ -405,8 +405,8 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
             onClick={() => setActiveTab('ads')}
             className={`pb-3 font-bold uppercase tracking-wider flex items-center space-x-2 border-b-2 transition-colors ${
               activeTab === 'ads'
-                ? 'border-red-600 text-red-600 font-extrabold'
-                : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                ? 'border-wapo-blue text-wapo-blue font-bold'
+                : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
             }`}
           >
             <Megaphone className="w-4 h-4" />
@@ -417,8 +417,8 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
             onClick={() => setActiveTab('live')}
             className={`pb-3 font-bold uppercase tracking-wider flex items-center space-x-2 border-b-2 transition-colors ${
               activeTab === 'live'
-                ? 'border-red-600 text-red-600 font-extrabold'
-                : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                ? 'border-wapo-blue text-wapo-blue font-bold'
+                : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
             }`}
           >
             <Radio className="w-4 h-4" />
@@ -429,8 +429,8 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
             onClick={() => setActiveTab('staff')}
             className={`pb-3 font-bold uppercase tracking-wider flex items-center space-x-2 border-b-2 transition-colors ${
               activeTab === 'staff'
-                ? 'border-red-600 text-red-600 font-extrabold'
-                : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                ? 'border-wapo-blue text-wapo-blue font-bold'
+                : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
             }`}
           >
             <Users className="w-4 h-4" />
@@ -441,8 +441,8 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
             onClick={() => setActiveTab('security')}
             className={`pb-3 font-bold uppercase tracking-wider flex items-center space-x-2 border-b-2 transition-colors ${
               activeTab === 'security'
-                ? 'border-red-600 text-red-600 font-extrabold'
-                : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                ? 'border-wapo-blue text-wapo-blue font-bold'
+                : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
             }`}
           >
             <Shield className="w-4 h-4" />
@@ -456,9 +456,9 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
           {/* TAB 1: ARTICLES */}
           {activeTab === 'articles' && (
             <div className="space-y-8">
-              <div className="bg-gray-50 dark:bg-slate-800/40 p-5 rounded-xl border border-gray-200 dark:border-slate-700">
-                <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900 dark:text-white mb-4 flex items-center space-x-2">
-                  <PenTool className="w-4 h-4 text-red-600" />
+              <div className="bg-wapo-cream dark:bg-neutral-800/40 p-5 rounded-sm border border-neutral-200 dark:border-neutral-700">
+                <h4 className="font-headline font-bold text-base text-neutral-900 dark:text-white mb-4 flex items-center space-x-2">
+                  <PenTool className="w-4 h-4 text-wapo-blue" />
                   <span>Draft & Publish Article as ARN Staff</span>
                 </h4>
 
@@ -473,7 +473,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                       onChange={(e) => setArtTitle(e.target.value)}
                       placeholder="e.g. NATO Scrambles Eurofighters as Unidentified Telemetry Crosses Baltic Corridor"
                       required
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                     />
                   </div>
 
@@ -486,7 +486,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                       value={artSubtitle}
                       onChange={(e) => setArtSubtitle(e.target.value)}
                       placeholder="e.g. Civil corridors rerouted through Warsaw Sector as transponders drop off automated radar."
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                     />
                   </div>
 
@@ -498,7 +498,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                       <select
                         value={artCategory}
                         onChange={(e) => setArtCategory(e.target.value as any)}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                        className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                       >
                         <option value="National">National</option>
                         <option value="Air & Aerospace">Air & Aerospace</option>
@@ -519,7 +519,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                       <select
                         value={artAuthorId}
                         onChange={(e) => setArtAuthorId(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                        className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                       >
                         {staff.map((s) => (
                           <option key={s.id} value={s.id}>
@@ -540,7 +540,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                         value={artImageUrl}
                         onChange={(e) => setArtImageUrl(e.target.value)}
                         required
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                        className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                       />
                     </div>
                     <div>
@@ -552,7 +552,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                         value={artCaption}
                         onChange={(e) => setArtCaption(e.target.value)}
                         placeholder="e.g. Eurofighter Typhoon patrolling Baltic airspace / Reuters Pool"
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                        className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                       />
                     </div>
                   </div>
@@ -566,7 +566,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                       value={artKeyTakeaway}
                       onChange={(e) => setArtKeyTakeaway(e.target.value)}
                       placeholder="e.g. Polish Civil Aviation Authority confirms reroutes for 14 civilian corridors."
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                     />
                   </div>
 
@@ -580,7 +580,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                       onChange={(e) => setArtContent(e.target.value)}
                       placeholder="Write comprehensive investigative dispatch..."
                       required
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                     />
                   </div>
 
@@ -590,7 +590,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                         type="checkbox"
                         checked={artIsBreaking}
                         onChange={(e) => setArtIsBreaking(e.target.checked)}
-                        className="rounded text-red-600 focus:ring-red-500 w-4 h-4"
+                        className="rounded-sm text-wapo-blue focus:ring-wapo-blue w-4 h-4"
                       />
                       <span className="font-bold text-red-600">
                         Designate as BREAKING NEWS & Lead Story Banner
@@ -600,7 +600,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
 
                   <button
                     type="submit"
-                    className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold font-mono uppercase tracking-wider rounded-lg shadow-md transition-all flex items-center justify-center space-x-2"
+                    className="w-full py-3 bg-wapo-blue hover:bg-wapo-blueDark text-white font-bold font-mono uppercase tracking-wider rounded-sm transition-all flex items-center justify-center space-x-2"
                   >
                     <PenTool className="w-4 h-4" />
                     <span>Publish Story to Database & Front Page</span>
@@ -610,36 +610,36 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
 
               {/* Published Articles Roster */}
               <div>
-                <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900 dark:text-white mb-3">
+                <h4 className="font-headline font-bold text-base text-neutral-900 dark:text-white mb-3">
                   Database Stories Archive ({articles.length})
                 </h4>
                 <div className="space-y-2">
                   {articles.map((art) => (
                     <div
                       key={art.id}
-                      className="p-3 bg-white dark:bg-slate-800/60 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-between gap-4 text-xs"
+                      className="p-3 bg-white dark:bg-neutral-800/60 rounded-sm border border-neutral-200 dark:border-neutral-700 flex items-center justify-between gap-4 text-xs"
                     >
                       <div className="flex items-center space-x-3 overflow-hidden">
                         <img
                           src={art.imageUrl}
                           alt={art.title}
-                          className="w-12 h-10 object-cover rounded shrink-0"
+                          className="w-12 h-10 object-cover rounded-sm shrink-0"
                         />
                         <div className="truncate">
                           <div className="font-bold text-gray-900 dark:text-white truncate">
                             {art.title}
                           </div>
-                          <div className="text-[10px] text-slate-500 font-mono">
+                          <div className="text-[10px] text-neutral-500 font-mono">
                             {art.category} &bull; {art.author.name} &bull; {art.publishedAt}
-                            {art.isBreaking && <span className="text-red-500 ml-2 font-black">[BREAKING]</span>}
-                            {art.isLead && <span className="text-blue-500 ml-2 font-black">[LEAD]</span>}
+                            {art.isBreaking && <span className="text-red-500 ml-2 font-bold">[BREAKING]</span>}
+                            {art.isLead && <span className="text-blue-500 ml-2 font-bold">[LEAD]</span>}
                           </div>
                         </div>
                       </div>
 
                       <button
                         onClick={() => onDeleteArticle(art.id)}
-                        className="p-2 text-slate-400 hover:text-red-600 transition-colors shrink-0"
+                        className="p-2 text-neutral-400 hover:text-wapo-blue transition-colors shrink-0"
                         title="Delete Article"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -655,16 +655,16 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
           {activeTab === 'ads' && (
             <div className="space-y-8">
               {!canManageAds && (
-                <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg text-amber-700 dark:text-amber-300 text-xs flex items-center space-x-2">
+                <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-sm text-amber-700 dark:text-amber-300 text-xs flex items-center space-x-2">
                   <AlertTriangle className="w-4 h-4 flex-shrink-0" />
                   <span>Your account role ({currentUser.role.toUpperCase()}) has read-only access to commercial ad inventory. Managing Editor or CEO credentials required to deploy campaigns.</span>
                 </div>
               )}
 
               {canManageAds && (
-                <div className="bg-gray-50 dark:bg-slate-800/40 p-5 rounded-xl border border-gray-200 dark:border-slate-700">
-                  <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900 dark:text-white mb-4 flex items-center space-x-2">
-                    <Megaphone className="w-4 h-4 text-red-600" />
+                <div className="bg-wapo-cream dark:bg-neutral-800/40 p-5 rounded-sm border border-neutral-200 dark:border-neutral-700">
+                  <h4 className="font-headline font-bold text-base text-neutral-900 dark:text-white mb-4 flex items-center space-x-2">
+                    <Megaphone className="w-4 h-4 text-wapo-blue" />
                     <span>Create & Schedule Commercial Sponsorship</span>
                   </h4>
 
@@ -680,7 +680,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                           onChange={(e) => setAdClient(e.target.value)}
                           placeholder="e.g. Rolls-Royce Aerospace"
                           required
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                          className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                         />
                       </div>
                       <div>
@@ -690,7 +690,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                         <select
                           value={adPlacement}
                           onChange={(e) => setAdPlacement(e.target.value as any)}
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                          className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                         >
                           <option value="top-billboard">Top Billboard (Above Fold)</option>
                           <option value="sidebar">Sidebar Spotlight (Investigations)</option>
@@ -709,7 +709,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                         onChange={(e) => setAdTitle(e.target.value)}
                         placeholder="e.g. Sustainable Aviation Fuel Solutions: Powering the Transatlantic Future"
                         required
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                        className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                       />
                     </div>
 
@@ -722,7 +722,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                         value={adTagline}
                         onChange={(e) => setAdTagline(e.target.value)}
                         placeholder="e.g. Explore our Next-Gen Turbofan Technologies delivering 25% lower lifecycle emissions."
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                        className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                       />
                     </div>
 
@@ -736,7 +736,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                           value={adTargetUrl}
                           onChange={(e) => setAdTargetUrl(e.target.value)}
                           required
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                          className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                         />
                       </div>
                       <div>
@@ -748,14 +748,14 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                           value={adImageUrl}
                           onChange={(e) => setAdImageUrl(e.target.value)}
                           required
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                          className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                         />
                       </div>
                     </div>
 
                     <button
                       type="submit"
-                      className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold font-mono uppercase tracking-wider rounded-lg shadow-md transition-all flex items-center justify-center space-x-2"
+                      className="w-full py-3 bg-wapo-blue hover:bg-wapo-blueDark text-white font-bold font-mono uppercase tracking-wider rounded-sm transition-all flex items-center justify-center space-x-2"
                     >
                       <Megaphone className="w-4 h-4" />
                       <span>Deploy Commercial Campaign</span>
@@ -766,7 +766,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
 
               {/* Active Campaigns List */}
               <div>
-                <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900 dark:text-white mb-3">
+                <h4 className="font-headline font-bold text-base text-neutral-900 dark:text-white mb-3">
                   Active Commercial Inventory & Metrics ({ads.length})
                 </h4>
                 <div className="space-y-3">
@@ -775,24 +775,24 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                     return (
                       <div
                         key={ad.id}
-                        className="p-4 bg-white dark:bg-slate-800/60 rounded-xl border border-gray-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-4 text-xs"
+                        className="p-4 bg-white dark:bg-neutral-800/60 rounded-sm border border-neutral-200 dark:border-neutral-700 flex flex-wrap items-center justify-between gap-4 text-xs"
                       >
                         <div className="flex items-center space-x-3">
                           <img
                             src={ad.imageUrl}
                             alt={ad.title}
-                            className="w-16 h-12 object-cover rounded-lg shrink-0"
+                            className="w-16 h-12 object-cover rounded-sm shrink-0"
                           />
                           <div>
                             <div className="font-bold text-gray-900 dark:text-white text-sm">
                               {ad.title}
                             </div>
-                            <div className="text-[11px] text-slate-500 font-mono">
-                              Sponsor: <span className="text-red-600 font-bold">{ad.clientName}</span> &bull; Placement: {ad.placement}
+                            <div className="text-[11px] text-neutral-500 font-mono">
+                              Sponsor: <span className="text-wapo-blue font-bold">{ad.clientName}</span> &bull; Placement: {ad.placement}
                             </div>
-                            <div className="flex items-center space-x-3 text-[10px] text-slate-400 font-mono mt-1">
-                              <span>Impressions: <strong className="text-slate-700 dark:text-slate-200">{ad.impressions}</strong></span>
-                              <span>Clicks: <strong className="text-slate-700 dark:text-slate-200">{ad.clicks}</strong></span>
+                            <div className="flex items-center space-x-3 text-[10px] text-neutral-400 font-mono mt-1">
+                              <span>Impressions: <strong className="text-neutral-700 dark:text-neutral-200">{ad.impressions}</strong></span>
+                              <span>Clicks: <strong className="text-neutral-700 dark:text-neutral-200">{ad.clicks}</strong></span>
                               <span>CTR: <strong className="text-emerald-500">{ctr}%</strong></span>
                             </div>
                           </div>
@@ -802,17 +802,17 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                           <div className="flex items-center space-x-2 ml-auto">
                             <button
                               onClick={() => onToggleAd(ad.id)}
-                              className={`px-3 py-1.5 rounded-lg font-bold font-mono text-[10px] uppercase transition-colors ${
+                              className={`px-3 py-1.5 rounded-sm font-bold font-mono text-[10px] uppercase transition-colors ${
                                 ad.active
                                   ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                                  : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300'
+                                  : 'bg-neutral-200 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-300'
                               }`}
                             >
                               {ad.active ? 'Active' : 'Paused'}
                             </button>
                             <button
                               onClick={() => onDeleteAd(ad.id)}
-                              className="p-2 text-slate-400 hover:text-red-600 transition-colors"
+                              className="p-2 text-neutral-400 hover:text-wapo-blue transition-colors"
                               title="Delete Ad"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -830,9 +830,9 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
           {/* TAB 3: LIVE WIRE */}
           {activeTab === 'live' && (
             <div className="space-y-8">
-              <div className="bg-gray-50 dark:bg-slate-800/40 p-5 rounded-xl border border-gray-200 dark:border-slate-700">
-                <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900 dark:text-white mb-4 flex items-center space-x-2">
-                  <Radio className="w-4 h-4 text-red-600" />
+              <div className="bg-wapo-cream dark:bg-neutral-800/40 p-5 rounded-sm border border-neutral-200 dark:border-neutral-700">
+                <h4 className="font-headline font-bold text-base text-neutral-900 dark:text-white mb-4 flex items-center space-x-2">
+                  <Radio className="w-4 h-4 text-wapo-blue" />
                   <span>Broadcast Real-Time Wire Flash</span>
                 </h4>
 
@@ -847,7 +847,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                       onChange={(e) => setWireTitle(e.target.value)}
                       placeholder="e.g. Heathrow Runway 27L Temporarily Suspends Operations for Runway Inspection"
                       required
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                     />
                   </div>
 
@@ -861,7 +861,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                         value={wireCategory}
                         onChange={(e) => setWireCategory(e.target.value)}
                         placeholder="e.g. Airspace Alert, Defense, Airport Ops"
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                        className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                       />
                     </div>
                     <div>
@@ -872,7 +872,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                         type="text"
                         value={wireAuthor}
                         onChange={(e) => setWireAuthor(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                        className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                       />
                     </div>
                   </div>
@@ -887,7 +887,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                       onChange={(e) => setWireContent(e.target.value)}
                       placeholder="Full details of the real-time development..."
                       required
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                     />
                   </div>
 
@@ -897,7 +897,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                         type="checkbox"
                         checked={wireIsFlash}
                         onChange={(e) => setWireIsFlash(e.target.checked)}
-                        className="rounded text-red-600 focus:ring-red-500 w-4 h-4"
+                        className="rounded-sm text-wapo-blue focus:ring-wapo-blue w-4 h-4"
                       />
                       <span className="font-bold text-red-600">
                         Mark as Urgent Red Flash (Pushes to top of live wire feed)
@@ -907,7 +907,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
 
                   <button
                     type="submit"
-                    className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold font-mono uppercase tracking-wider rounded-lg shadow-md transition-all flex items-center justify-center space-x-2"
+                    className="w-full py-3 bg-wapo-blue hover:bg-wapo-blueDark text-white font-bold font-mono uppercase tracking-wider rounded-sm transition-all flex items-center justify-center space-x-2"
                   >
                     <Radio className="w-4 h-4" />
                     <span>Broadcast Wire Flash to Live Desk</span>
@@ -917,23 +917,23 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
 
               {/* Wire Feed History */}
               <div>
-                <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900 dark:text-white mb-3">
+                <h4 className="font-headline font-bold text-base text-neutral-900 dark:text-white mb-3">
                   Recent Dispatches ({liveUpdates.length})
                 </h4>
                 <div className="space-y-2">
                   {liveUpdates.slice(0, 15).map((up) => (
                     <div
                       key={up.id}
-                      className="p-3 bg-white dark:bg-slate-800/60 rounded-lg border border-gray-200 dark:border-slate-700 text-xs"
+                      className="p-3 bg-white dark:bg-neutral-800/60 rounded-sm border border-neutral-200 dark:border-neutral-700 text-xs"
                     >
-                      <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
-                        <span className="text-red-600 font-bold">{up.timestamp}</span>
+                      <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-1">
+                        <span className="text-wapo-blue font-bold">{up.timestamp}</span>
                         <span>{up.category} &bull; {up.author}</span>
                       </div>
                       <div className="font-bold text-gray-900 dark:text-white">
                         {up.title}
                       </div>
-                      <p className="text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">
+                      <p className="text-neutral-600 dark:text-neutral-300 mt-1 line-clamp-2">
                         {up.content}
                       </p>
                     </div>
@@ -947,9 +947,9 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
           {activeTab === 'staff' && (
             <div className="space-y-8">
               {canManageAds && (
-                <div className="bg-gray-50 dark:bg-slate-800/40 p-5 rounded-xl border border-gray-200 dark:border-slate-700">
-                  <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900 dark:text-white mb-4 flex items-center space-x-2">
-                    <Users className="w-4 h-4 text-red-600" />
+                <div className="bg-wapo-cream dark:bg-neutral-800/40 p-5 rounded-sm border border-neutral-200 dark:border-neutral-700">
+                  <h4 className="font-headline font-bold text-base text-neutral-900 dark:text-white mb-4 flex items-center space-x-2">
+                    <Users className="w-4 h-4 text-wapo-blue" />
                     <span>Accredit New Staff Correspondent</span>
                   </h4>
 
@@ -965,7 +965,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                           onChange={(e) => setStaffName(e.target.value)}
                           placeholder="e.g. Sarah Jenkins"
                           required
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                          className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                         />
                       </div>
                       <div>
@@ -978,7 +978,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                           onChange={(e) => setStaffRole(e.target.value)}
                           placeholder="e.g. Chief Aerospace Safety Correspondent"
                           required
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                          className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                         />
                       </div>
                     </div>
@@ -991,7 +991,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                         <select
                           value={staffBureau}
                           onChange={(e) => setStaffBureau(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                          className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                         >
                           <option value="London (Westminster Bureau)">London (Westminster Bureau)</option>
                           <option value="Geneva (Palais des Nations)">Geneva (Palais des Nations)</option>
@@ -1010,7 +1010,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                           value={staffEmail}
                           onChange={(e) => setStaffEmail(e.target.value)}
                           placeholder="e.g. s.jenkins@airrealnews.org"
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                          className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                         />
                       </div>
                     </div>
@@ -1024,13 +1024,13 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                         value={staffBio}
                         onChange={(e) => setStaffBio(e.target.value)}
                         placeholder="Summary of journalistic credentials and background..."
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                        className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium"
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold font-mono uppercase tracking-wider rounded-lg shadow-md transition-all flex items-center justify-center space-x-2"
+                      className="w-full py-3 bg-wapo-blue hover:bg-wapo-blueDark text-white font-bold font-mono uppercase tracking-wider rounded-sm transition-all flex items-center justify-center space-x-2"
                     >
                       <Users className="w-4 h-4" />
                       <span>Accredit Journalist to Newsroom</span>
@@ -1041,27 +1041,27 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
 
               {/* Roster of Accredited Staff */}
               <div>
-                <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900 dark:text-white mb-3">
+                <h4 className="font-headline font-bold text-base text-neutral-900 dark:text-white mb-3">
                   Current ARN Editorial Newsroom Team ({staff.length})
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {staff.map((member) => (
                     <div
                       key={member.id}
-                      className="p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-gray-200 dark:border-slate-700 flex items-start space-x-3.5 text-xs"
+                      className="p-4 bg-white dark:bg-neutral-800/50 rounded-sm border border-neutral-200 dark:border-neutral-700 flex items-start space-x-3.5 text-xs"
                     >
                       <img
                         src={member.avatar}
                         alt={member.name}
-                        className="w-12 h-12 rounded-full object-cover border-2 border-red-600 shrink-0"
+                        className="w-12 h-12 rounded-full object-cover border-2 border-wapo-blue shrink-0"
                       />
                       <div>
-                        <h5 className="font-extrabold text-gray-900 dark:text-white text-sm">
+                        <h5 className="font-headline font-bold text-neutral-900 dark:text-white text-base">
                           {member.name}
                         </h5>
-                        <p className="font-bold text-red-600 text-[11px]">{member.role}</p>
-                        <p className="text-slate-400 text-[10px]">{member.bureau} &bull; {member.email}</p>
-                        <p className="text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">{member.bio}</p>
+                        <p className="font-bold text-wapo-blue text-[11px]">{member.role}</p>
+                        <p className="text-neutral-400 text-[10px]">{member.bureau} &bull; {member.email}</p>
+                        <p className="text-neutral-600 dark:text-neutral-300 mt-1 line-clamp-2">{member.bio}</p>
                       </div>
                     </div>
                   ))}
@@ -1075,14 +1075,14 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
             <div className="space-y-8">
               
               {/* Change Password Card (Available to all logged in users) */}
-              <div className="bg-gray-50 dark:bg-slate-800/40 p-5 rounded-xl border border-gray-200 dark:border-slate-700">
-                <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900 dark:text-white mb-3 flex items-center space-x-2">
-                  <KeyRound className="w-4 h-4 text-red-600" />
+              <div className="bg-wapo-cream dark:bg-neutral-800/40 p-5 rounded-sm border border-neutral-200 dark:border-neutral-700">
+                <h4 className="font-headline font-bold text-base text-neutral-900 dark:text-white mb-3 flex items-center space-x-2">
+                  <KeyRound className="w-4 h-4 text-wapo-blue" />
                   <span>Update Your Newsroom Passphrase</span>
                 </h4>
 
                 {pwMsg && (
-                  <div className={`p-3 rounded-lg text-xs mb-3 ${
+                  <div className={`p-3 rounded-sm text-xs mb-3 ${
                     pwMsg.type === 'success'
                       ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200'
                       : 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-200'
@@ -1102,7 +1102,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                       onChange={(e) => setCurrPassword(e.target.value)}
                       placeholder="••••••••••••"
                       required
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                      className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white"
                     />
                   </div>
                   <div>
@@ -1115,12 +1115,12 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                       onChange={(e) => setNextPassword(e.target.value)}
                       placeholder="••••••••••••"
                       required
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                      className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="py-2.5 px-5 bg-red-600 hover:bg-red-700 text-white font-bold font-mono text-xs uppercase tracking-wider rounded-lg transition"
+                    className="py-2.5 px-5 bg-wapo-blue hover:bg-wapo-blueDark text-white font-bold font-mono text-xs uppercase tracking-wider rounded-sm transition"
                   >
                     Save New Passphrase
                   </button>
@@ -1131,14 +1131,14 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
               {canManageAds ? (
                 <>
                   {/* Create New Newsroom Account */}
-                  <div className="bg-gray-50 dark:bg-slate-800/40 p-5 rounded-xl border border-gray-200 dark:border-slate-700">
-                    <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900 dark:text-white mb-3 flex items-center space-x-2">
-                      <UserCheck className="w-4 h-4 text-red-600" />
+                  <div className="bg-wapo-cream dark:bg-neutral-800/40 p-5 rounded-sm border border-neutral-200 dark:border-neutral-700">
+                    <h4 className="font-headline font-bold text-base text-neutral-900 dark:text-white mb-3 flex items-center space-x-2">
+                      <UserCheck className="w-4 h-4 text-wapo-blue" />
                       <span>Provision New Staff Login Account</span>
                     </h4>
 
                     {userMsg && (
-                      <div className={`p-3 rounded-lg text-xs mb-3 ${
+                      <div className={`p-3 rounded-sm text-xs mb-3 ${
                         userMsg.type === 'success'
                           ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200'
                           : 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-200'
@@ -1159,7 +1159,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                             onChange={(e) => setNewName(e.target.value)}
                             placeholder="e.g. David Althaus"
                             required
-                            className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                            className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white"
                           />
                         </div>
                         <div>
@@ -1172,7 +1172,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                             onChange={(e) => setNewUsername(e.target.value)}
                             placeholder="e.g. d.althaus"
                             required
-                            className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-mono"
+                            className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-mono"
                           />
                         </div>
                       </div>
@@ -1188,7 +1188,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                             onChange={(e) => setNewEmail(e.target.value)}
                             placeholder="e.g. d.althaus@airrealnews.org"
                             required
-                            className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                            className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white"
                           />
                         </div>
                         <div>
@@ -1201,7 +1201,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                             onChange={(e) => setNewPassword(e.target.value)}
                             placeholder="••••••••••••"
                             required
-                            className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-mono"
+                            className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-mono"
                           />
                         </div>
                         <div>
@@ -1211,7 +1211,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                           <select
                             value={newRole}
                             onChange={(e) => setNewRole(e.target.value as any)}
-                            className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                            className="w-full px-3.5 py-2.5 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white"
                           >
                             <option value="journalist">Journalist (Articles & Wire)</option>
                             <option value="editor">Managing Editor (Publishing, Ads, Staff)</option>
@@ -1221,7 +1221,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
 
                       <button
                         type="submit"
-                        className="py-2.5 px-6 bg-red-600 hover:bg-red-700 text-white font-bold font-mono text-xs uppercase tracking-wider rounded-lg transition"
+                        className="py-2.5 px-6 bg-wapo-blue hover:bg-wapo-blueDark text-white font-bold font-mono text-xs uppercase tracking-wider rounded-sm transition"
                       >
                         Create Newsroom Account
                       </button>
@@ -1231,21 +1231,21 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                   {/* Registered Users Table */}
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900 dark:text-white">
+                      <h4 className="font-headline font-bold text-base text-neutral-900 dark:text-white">
                         Authenticated Newsroom Roster ({usersList.length})
                       </h4>
                       <button
                         onClick={loadUsers}
-                        className="flex items-center space-x-1 text-slate-500 hover:text-slate-900 dark:hover:text-white text-xs font-mono"
+                        className="flex items-center space-x-1 text-neutral-500 hover:text-neutral-900 dark:hover:text-white text-xs font-mono"
                       >
                         <RefreshCw className={`w-3 h-3 ${isLoadingUsers ? 'animate-spin' : ''}`} />
                         <span>Refresh</span>
                       </button>
                     </div>
 
-                    <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-700">
+                    <div className="overflow-x-auto rounded-sm border border-neutral-200 dark:border-neutral-700">
                       <table className="w-full text-left text-xs font-mono">
-                        <thead className="bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 font-bold uppercase">
+                        <thead className="bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-300 font-bold uppercase">
                           <tr>
                             <th className="p-3">Staff Name</th>
                             <th className="p-3">Username</th>
@@ -1255,18 +1255,18 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                             {isCeo && <th className="p-3 text-right">Action</th>}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-gray-200 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                        <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-neutral-900">
                           {usersList.map((u) => (
-                            <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-                              <td className="p-3 font-sans font-bold text-slate-900 dark:text-white">
+                            <tr key={u.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/40 transition">
+                              <td className="p-3 font-sans font-bold text-neutral-900 dark:text-white">
                                 {u.name}
                                 {u.id === currentUser.id && (
-                                  <span className="ml-2 text-[10px] text-red-500 font-mono">(You)</span>
+                                  <span className="ml-2 text-[10px] text-wapo-blue font-mono">(You)</span>
                                 )}
                               </td>
-                              <td className="p-3 text-slate-600 dark:text-slate-300">{u.username}</td>
+                              <td className="p-3 text-neutral-600 dark:text-neutral-300">{u.username}</td>
                               <td className="p-3">
-                                <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                                <span className={`px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase ${
                                   u.role === 'ceo'
                                     ? 'bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300'
                                     : u.role === 'editor'
@@ -1276,8 +1276,8 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                                   {u.role}
                                 </span>
                               </td>
-                              <td className="p-3 text-slate-500">{u.email}</td>
-                              <td className="p-3 text-slate-400 text-[11px]">
+                              <td className="p-3 text-neutral-500">{u.email}</td>
+                              <td className="p-3 text-neutral-400 text-[11px]">
                                 {u.lastLogin ? new Date(u.lastLogin).toLocaleString() : 'Never'}
                               </td>
                               {isCeo && (
@@ -1285,7 +1285,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                                   {u.id !== currentUser.id && (
                                     <button
                                       onClick={() => handleDeleteUserAccount(u.id, u.username)}
-                                      className="text-red-500 hover:text-red-700 p-1"
+                                      className="text-wapo-blue hover:text-wapo-blueDark p-1"
                                       title="Remove staff account"
                                     >
                                       <Trash2 className="w-3.5 h-3.5" />
@@ -1301,7 +1301,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                   </div>
                 </>
               ) : (
-                <div className="p-4 bg-slate-100 dark:bg-slate-800/50 rounded-xl text-xs text-slate-500">
+                <div className="p-4 bg-neutral-100 dark:bg-neutral-800/50 rounded-sm text-xs text-neutral-500">
                   User accounts and newsroom team credentials are administered by the Chief Executive and Senior Editors.
                 </div>
               )}

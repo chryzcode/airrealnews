@@ -19,7 +19,7 @@ import { Footer } from './components/Footer';
 
 import * as api from './services/api';
 import { Article, AdCampaign, StaffMember, LiveUpdate } from './types/news';
-import { Bookmark, Clock, ArrowRight, Database, RefreshCw, Radio, Check, Flame } from 'lucide-react';
+import { Bookmark, Clock, ArrowRight, Database, Radio, Check, Flame } from 'lucide-react';
 
 export const App: React.FC = () => {
   // Real Backend State
@@ -48,9 +48,7 @@ export const App: React.FC = () => {
     return saved ? new Set(JSON.parse(saved)) : new Set();
   });
 
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(true);
 
   // Dark mode effect
   useEffect(() => {
@@ -165,9 +163,9 @@ export const App: React.FC = () => {
     const el = document.getElementById('arn-corridor-radar');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.classList.add('ring-4', 'ring-red-600');
+      el.classList.add('ring-4', 'ring-wapo-blue');
       setTimeout(() => {
-        el.classList.remove('ring-4', 'ring-red-600');
+        el.classList.remove('ring-4', 'ring-wapo-blue');
       }, 2000);
     }
   };
@@ -270,7 +268,7 @@ export const App: React.FC = () => {
   // STORY PARTITIONING: Ensures every section is rich with news
   // ----------------------------------------------------
   const leadArticle = articles.find((a) => a.isLead) || articles.find((a) => !a.sourceUrl) || articles[0] || null;
-  const secondaryArticles = articles.filter((a) => a.id !== leadArticle?.id).slice(0, 3);
+  const secondaryArticles = articles.filter((a) => a.id !== leadArticle?.id).slice(0, 5);
   
   // Trending articles: top 6 most active articles
   const trendingArticles = articles.slice(0, 6);
@@ -312,7 +310,14 @@ export const App: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-slate-950 text-gray-900 dark:text-gray-100 font-sans transition-colors duration-200">
+    <div
+      className="min-h-screen flex flex-col bg-gray-50 dark:bg-wapo-night text-gray-900 dark:text-gray-100 font-sans"
+      data-theme={isDarkMode ? 'dark' : 'light'}
+      style={{
+        backgroundColor: isDarkMode ? '#111111' : '#f9fafb',
+        color: isDarkMode ? '#f3f4f6' : '#171717',
+      }}
+    >
       
       {/* Editorial Masthead & Navigation */}
       <Header
@@ -332,58 +337,26 @@ export const App: React.FC = () => {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-4 sm:py-6">
+      <main className="flex-1 max-w-[1800px] w-full mx-auto px-4 sm:px-8 py-4 sm:py-6">
         
-        {/* Real Hybrid Backend Status Banner */}
-        <div className="flex items-center justify-between bg-slate-900 text-slate-300 text-[11px] px-3.5 py-1.5 rounded-lg border border-slate-800 mb-4">
-          <div className="flex items-center space-x-2">
-            <span className={`w-2 h-2 rounded-full ${backendStatus === 'connected' ? 'bg-emerald-500' : 'bg-amber-500 animate-ping'}`} />
-            <span className="font-mono font-bold text-white">Hybrid Wire Architecture:</span>
-            <span className="text-slate-400 hidden sm:inline">
-              ARN Staff Editorial Authority + BBC World, Business & Aerospace Live Feeds
-            </span>
-            <span className="text-slate-400 font-mono text-[10px]">
-              ({articles.length} Stories &bull; {liveUpdates.length} Live Wire Dispatches)
-            </span>
-          </div>
-
-          <button
-            onClick={handleSyncLiveWire}
-            disabled={isSyncingWire}
-            className="flex items-center space-x-1.5 bg-red-600 hover:bg-red-700 text-white px-2.5 py-0.5 rounded font-mono font-bold text-[10px] transition-colors disabled:opacity-50"
-            title="Poll real-time BBC World & Aviation RSS feeds"
-          >
-            <RefreshCw className={`w-3 h-3 ${isSyncingWire ? 'animate-spin' : ''}`} />
-            <span>{syncStatus || (isSyncingWire ? 'Syncing...' : 'Sync Wire')}</span>
-          </button>
-        </div>
-
-        {/* Top Commercial Billboard Ad Slot */}
-        <AdBanner
-          campaign={topBillboardAd}
-          placement="top-billboard"
-          onAdClick={handleAdClick}
-          onOpenAdCMS={handleOpenCMS}
-        />
-
         {/* Loading Spinner */}
         {isLoading ? (
           <div className="text-center py-24">
-            <div className="w-8 h-8 border-4 border-red-600 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-            <p className="font-bold text-sm text-slate-600 dark:text-slate-300 font-mono">
+            <div className="w-8 h-8 border-4 border-wapo-blue border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+            <p className="font-bold text-sm text-neutral-600 dark:text-neutral-300 font-mono">
               Loading Verified Intelligence from Air Real News Database...
             </p>
           </div>
         ) : currentCategory !== 'All Stories' ? (
           /* Dedicated Category Beat / Trending Page */
           <div className="my-6">
-            <div className="flex items-center justify-between border-b-2 border-red-600 pb-3 mb-8">
+            <div className="flex items-center justify-between border-b border-neutral-900 dark:border-white pb-3 mb-8">
               <div>
-                <span className="text-xs font-mono font-bold uppercase text-red-600 tracking-widest flex items-center space-x-1">
-                  {currentCategory === 'Trending' ? <Flame className="w-3.5 h-3.5 fill-red-600 inline" /> : null}
+                <span className="text-xs font-bold uppercase text-wapo-blue tracking-widest flex items-center space-x-1">
+                  {currentCategory === 'Trending' ? <Flame className="w-3.5 h-3.5 fill-wapo-blue inline" /> : null}
                   <span>ARN {currentCategory === 'Trending' ? 'Global Ranking' : 'Editorial Beat'}</span>
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1 uppercase font-sans">
+                <h2 className="text-3xl sm:text-4xl font-headline font-bold text-neutral-900 dark:text-white mt-1">
                   {currentCategory === 'Bookmarked'
                     ? 'Saved Dispatches & Briefings'
                     : currentCategory === 'Trending'
@@ -393,7 +366,7 @@ export const App: React.FC = () => {
               </div>
               <button
                 onClick={() => setCurrentCategory('All Stories')}
-                className="text-xs font-bold text-slate-500 hover:text-red-600 transition-colors"
+                className="text-xs font-bold text-neutral-500 hover:text-wapo-blue transition-colors"
               >
                 &larr; Return to Front Page
               </button>
@@ -401,12 +374,12 @@ export const App: React.FC = () => {
 
             {categoryFilteredArticles.length === 0 ? (
               <div className="space-y-8">
-                <div className="p-8 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 text-center">
-                  <Bookmark className="w-10 h-10 mx-auto text-red-500 mb-3" />
+                <div className="p-8 bg-white dark:bg-neutral-900 rounded-sm border border-neutral-200 dark:border-neutral-800 text-center">
+                  <Bookmark className="w-10 h-10 mx-auto text-wapo-blue mb-3" />
                   <h3 className="text-base font-bold text-gray-800 dark:text-gray-200">
                     {currentCategory === 'Bookmarked' ? 'No Saved Articles Yet' : `Latest Dispatches for ${currentCategory}`}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                  <p className="text-xs text-neutral-500 mt-1 max-w-md mx-auto">
                     {currentCategory === 'Bookmarked'
                       ? 'Bookmark articles from the front page to read offline or review later.'
                       : 'Live dispatches are actively being monitored. Explore latest global stories below.'}
@@ -415,7 +388,7 @@ export const App: React.FC = () => {
 
                 {/* Always show latest stories so page is never empty */}
                 <div>
-                  <h4 className="text-sm font-bold uppercase text-slate-500 mb-4 font-mono">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-wapo-blue mb-4">
                     Latest Dispatches Across Global Network
                   </h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -423,27 +396,27 @@ export const App: React.FC = () => {
                       <article
                         key={article.id}
                         onClick={() => setSelectedArticle(article)}
-                        className="bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+                        className="bg-white dark:bg-neutral-900 rounded-sm border border-neutral-200 dark:border-neutral-800 overflow-hidden hover:shadow-sm transition-all cursor-pointer group flex flex-col justify-between"
                       >
                         <div>
-                          <div className="aspect-[16/10] overflow-hidden bg-slate-800 relative">
+                          <div className="aspect-[16/10] overflow-hidden bg-neutral-800 relative">
                             <img
                               src={article.imageUrl}
                               alt={article.title}
                               className="w-full h-full object-cover transform transition-transform group-hover:scale-105"
                             />
-                            <span className="absolute top-3 left-3 bg-slate-950 text-white text-[10px] font-black uppercase px-2 py-0.5 rounded border border-slate-700">
+                            <span className="absolute top-3 left-3 bg-neutral-900 text-white text-[10px] font-bold uppercase px-2 py-0.5 rounded-sm border border-neutral-700">
                               {article.category}
                             </span>
                           </div>
                           <div className="p-5">
-                            <div className="flex items-center space-x-2 text-[11px] text-slate-400 mb-2 font-mono">
-                              <Clock className="w-3.5 h-3.5 text-red-600" />
+                            <div className="flex items-center space-x-2 text-[11px] text-neutral-500 dark:text-neutral-400 mb-2 font-sans">
+                              <Clock className="w-3.5 h-3.5 text-wapo-blue" />
                               <span>{article.publishedAt}</span>
                               <span>&bull;</span>
                               <span>{article.readTime}</span>
                             </div>
-                            <h3 className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-red-600 transition-colors leading-snug mb-2 font-sans">
+                            <h3 className="text-lg font-serif font-bold text-gray-900 dark:text-white group-hover:text-wapo-blue transition-colors leading-snug mb-2">
                               {article.title}
                             </h3>
                             {article.subtitle && (
@@ -453,9 +426,9 @@ export const App: React.FC = () => {
                             )}
                           </div>
                         </div>
-                        <div className="p-5 pt-0 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                        <div className="p-5 pt-0 border-t border-gray-100 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-500">
                           <span>By {article.author.name}</span>
-                          <span className="text-red-600 font-bold flex items-center">
+                          <span className="text-wapo-blue font-bold flex items-center">
                             Read <ArrowRight className="w-3.5 h-3.5 ml-1" />
                           </span>
                         </div>
@@ -470,10 +443,10 @@ export const App: React.FC = () => {
                   <article
                     key={article.id}
                     onClick={() => setSelectedArticle(article)}
-                    className="bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+                    className="bg-white dark:bg-neutral-900 rounded-sm border border-neutral-200 dark:border-neutral-800 overflow-hidden hover:shadow-sm transition-all cursor-pointer group flex flex-col justify-between"
                   >
                     <div>
-                      <div className="aspect-[16/10] overflow-hidden bg-slate-800 relative">
+                      <div className="aspect-[16/10] overflow-hidden bg-neutral-800 relative">
                         <img
                           src={article.imageUrl}
                           alt={article.title}
@@ -481,23 +454,23 @@ export const App: React.FC = () => {
                         />
                         <div className="absolute top-3 left-3 flex items-center space-x-1.5">
                           {currentCategory === 'Trending' && (
-                            <span className="bg-red-600 text-white font-mono text-xs font-black px-2 py-0.5 rounded shadow">
+                            <span className="bg-wapo-blue text-white font-sans text-xs font-bold px-2 py-0.5 rounded-sm">
                               #{idx + 1}
                             </span>
                           )}
-                          <span className="bg-slate-950 text-white text-[10px] font-black uppercase px-2 py-0.5 rounded border border-slate-700">
+                          <span className="bg-neutral-900 text-white text-[10px] font-bold uppercase px-2 py-0.5 rounded-sm border border-neutral-700">
                             {article.category}
                           </span>
                         </div>
                       </div>
                       <div className="p-5">
-                        <div className="flex items-center space-x-2 text-[11px] text-slate-400 mb-2 font-mono">
-                          <Clock className="w-3.5 h-3.5 text-red-600" />
+                        <div className="flex items-center space-x-2 text-[11px] text-neutral-500 dark:text-neutral-400 mb-2 font-sans">
+                          <Clock className="w-3.5 h-3.5 text-wapo-blue" />
                           <span>{article.publishedAt}</span>
                           <span>&bull;</span>
                           <span>{article.readTime}</span>
                         </div>
-                        <h3 className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-red-600 transition-colors leading-snug mb-2 font-sans">
+                        <h3 className="text-lg font-serif font-bold text-gray-900 dark:text-white group-hover:text-wapo-blue transition-colors leading-snug mb-2">
                           {article.title}
                         </h3>
                         {article.subtitle && (
@@ -507,9 +480,9 @@ export const App: React.FC = () => {
                         )}
                       </div>
                     </div>
-                    <div className="p-5 pt-0 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                    <div className="p-5 pt-0 border-t border-gray-100 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-500">
                       <span>By {article.author.name}</span>
-                      <span className="text-red-600 font-bold flex items-center">
+                      <span className="text-wapo-blue font-bold flex items-center">
                         Read <ArrowRight className="w-3.5 h-3.5 ml-1" />
                       </span>
                     </div>
@@ -521,10 +494,11 @@ export const App: React.FC = () => {
         ) : (
           /* Main Front Page */
           <>
-            {/* 1. BBC-Style Lead Story (Pinned ARN Staff Feature) + Continuous Hybrid Live Desk */}
+            {/* 1. Editorial lead story, image, and companion reports */}
             {leadArticle && (
               <HeroSection
                 leadArticle={leadArticle}
+                sideArticles={secondaryArticles.slice(0, 2)}
                 liveUpdates={liveUpdates}
                 onOpenArticle={(art) => setSelectedArticle(art)}
                 onOpenCMS={handleOpenCMS}
@@ -537,10 +511,17 @@ export const App: React.FC = () => {
 
             {/* 2. Secondary Primary Dispatches Grid */}
             <SecondaryLeadGrid
-              articles={secondaryArticles}
+              articles={secondaryArticles.slice(2)}
               onOpenArticle={(art) => setSelectedArticle(art)}
               onToggleBookmark={handleToggleBookmark}
               bookmarkedIds={bookmarkedIds}
+            />
+
+            <AdBanner
+              campaign={topBillboardAd}
+              placement="top-billboard"
+              onAdClick={handleAdClick}
+              onOpenAdCMS={handleOpenCMS}
             />
 
             {/* 3. 🔥 Trending Worldwide (Top Read Stories Upper Fold) */}
