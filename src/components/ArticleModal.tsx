@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Article, Comment } from '../types/news';
 import * as api from '../services/api';
+import { getSafeArticleImage, handleImageError } from '../utils/imageFallback';
 
 interface ArticleModalProps {
   article: Article;
@@ -301,8 +302,9 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
           {/* Lead Image & Caption */}
           <div className="rounded-sm overflow-hidden bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
             <img
-              src={article.imageUrl}
+              src={getSafeArticleImage(article.imageUrl, article.category)}
               alt={article.title}
+              onError={handleImageError(article.category)}
               className="w-full max-h-[500px] object-cover"
             />
             {article.imageCaption && (

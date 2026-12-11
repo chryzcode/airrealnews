@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { Article, LiveUpdate } from '../types/news';
 import { LiveUpdatesWidget } from './LiveUpdatesWidget';
+import { getSafeArticleImage, handleImageError } from '../utils/imageFallback';
 
 interface HeroSectionProps {
   leadArticle: Article;
@@ -91,8 +92,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             onClick={() => onOpenArticle(leadArticle)}
           >
             <img
-              src={leadArticle.imageUrl}
+              src={getSafeArticleImage(leadArticle.imageUrl, leadArticle.category)}
               alt={leadArticle.title}
+              onError={handleImageError(leadArticle.category)}
               className="w-full h-full object-cover"
               loading="eager"
             />
@@ -113,7 +115,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 className="group cursor-pointer border-b border-neutral-200 dark:border-wapo-nightRule pb-5 last:border-0"
               >
                 <div className="aspect-[16/9] overflow-hidden bg-neutral-900 mb-2">
-                  <img src={article.imageUrl} alt={article.title} className="w-full h-full object-cover" loading="lazy" />
+                  <img
+                    src={getSafeArticleImage(article.imageUrl, article.category)}
+                    alt={article.title}
+                    onError={handleImageError(article.category)}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
                 </div>
                 <h3 className="font-headline text-lg sm:text-xl font-bold leading-tight text-neutral-900 dark:text-white group-hover:text-wapo-blue">
                   {article.title}

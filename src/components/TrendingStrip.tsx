@@ -1,6 +1,7 @@
 import React from 'react';
 import { Flame, TrendingUp, Clock, MessageSquare, ArrowRight } from 'lucide-react';
 import { Article } from '../types/news';
+import { getSafeArticleImage, handleImageError } from '../utils/imageFallback';
 
 interface TrendingStripProps {
   articles: Article[];
@@ -75,8 +76,9 @@ export const TrendingStrip: React.FC<TrendingStripProps> = ({
                 {/* Thumbnail */}
                 <div className="aspect-[16/10] overflow-hidden mb-2.5 bg-neutral-800">
                   <img
-                    src={art.imageUrl}
+                    src={getSafeArticleImage(art.imageUrl, art.category)}
                     alt={art.title}
+                    onError={handleImageError(art.category)}
                     className="w-full h-full object-cover transform transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>

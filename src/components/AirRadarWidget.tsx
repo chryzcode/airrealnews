@@ -62,7 +62,7 @@ export const AirRadarWidget: React.FC = () => {
               </span>
             </div>
             <p className="text-xs text-neutral-400">
-              Civilian Flight Deconfliction & Satellite Transponder Surveillance Desk
+              Live Mode-S / ADS-B Commercial Aircraft Transponder Feed
             </p>
           </div>
         </div>
@@ -74,7 +74,7 @@ export const AirRadarWidget: React.FC = () => {
             className="flex items-center space-x-1.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 px-3 py-1.5 rounded-sm border border-neutral-700 transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-red-500' : ''}`} />
-            <span>Poll Backend</span>
+            <span>Refresh Radar</span>
           </button>
         </div>
       </div>
@@ -136,7 +136,7 @@ export const AirRadarWidget: React.FC = () => {
               </div>
               <span className="text-[11px] font-mono text-emerald-400 flex items-center space-x-1">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                <span>ICAO VERIFIED</span>
+                <span>ADS-B LIVE</span>
               </span>
             </div>
 
@@ -172,18 +172,18 @@ export const AirRadarWidget: React.FC = () => {
 
             <div className="bg-neutral-950 p-3.5 rounded-sm border border-neutral-800 text-xs text-neutral-300 leading-relaxed">
               <span className="text-wapo-blueLight font-bold uppercase text-[10px] tracking-wider block mb-1">
-                Airspace Corridor Directive:
+                Live Transponder Telemetry:
               </span>
-              Aircraft cleared for demilitarized commercial transit with synchronized real-time radar pinging to Vienna and Eurocontrol safety nodes. Immunity verified under the Geneva Protocols.
+              Real-time ADS-B broadcast received from {activeFlight.flight} ({activeFlight.aircraft}) in sector {activeFlight.corridor} at {activeFlight.altitude}, cruising ground speed {activeFlight.speed}, squawk {activeFlight.squawk}.
             </div>
           </div>
 
           <div className="mt-4 pt-3 border-t border-neutral-800 flex items-center justify-between text-xs text-neutral-400">
             <span className="flex items-center space-x-1.5 font-mono text-[11px]">
               <Radio className="w-3.5 h-3.5 text-wapo-blueLight" />
-              <span>Direct Link: Air Real News Telemetry Node</span>
+              <span>Source: Public ADS-B Exchange (adsb.lol)</span>
             </span>
-            <span className="text-neutral-300 font-bold text-[11px]">Zero Incidents Reported</span>
+            <span className="text-neutral-300 font-bold text-[11px]">{activeFlight.status}</span>
           </div>
         </div>
 

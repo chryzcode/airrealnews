@@ -1,6 +1,7 @@
 import React from 'react';
 import { Clock, Bookmark, ArrowUpRight } from 'lucide-react';
 import { Article } from '../types/news';
+import { getSafeArticleImage, handleImageError } from '../utils/imageFallback';
 
 interface SecondaryLeadGridProps {
   articles: Article[];
@@ -44,8 +45,9 @@ export const SecondaryLeadGrid: React.FC<SecondaryLeadGridProps> = ({
                 onClick={() => onOpenArticle(article)}
               >
                 <img
-                  src={article.imageUrl}
+                  src={getSafeArticleImage(article.imageUrl, article.category)}
                   alt={article.title}
+                  onError={handleImageError(article.category)}
                   className="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />

@@ -147,7 +147,7 @@ export const LiveUpdatesWidget: React.FC<LiveUpdatesWidgetProps> = ({
       <div className="bg-wapo-cream dark:bg-neutral-950 p-2.5 border-t border-neutral-200 dark:border-neutral-800 text-center">
         <p className="text-[10px] text-neutral-500 dark:text-neutral-400 flex items-center justify-center space-x-1 font-mono">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-          <span>Automated Global Wire: BBC &bull; Al Jazeera &bull; Guardian &bull; Bloomberg &bull; Defense &amp; Aerospace &bull; ARN Staff</span>
+          <span>Automated Global &amp; National Wire: BBC &bull; Al Jazeera &bull; Guardian &bull; CNBC &bull; Nigeria National &bull; Defense &amp; Aerospace</span>
         </p>
       </div>
     </div>

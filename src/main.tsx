@@ -7,13 +7,19 @@ import './index.css';
 // (hotlink protection) or go offline, which would otherwise show a broken-image
 // icon. Swap any failed image for a neutral ARN placeholder exactly once.
 const FALLBACK_IMAGE =
-  'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1200&q=80';
+  'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80';
 
 window.addEventListener(
   'error',
   (event) => {
     const target = event.target as HTMLImageElement | null;
-    if (target && target.tagName === 'IMG' && target.src !== FALLBACK_IMAGE) {
+    if (
+      target &&
+      target.tagName === 'IMG' &&
+      target.dataset.arnFallback !== '1' &&
+      target.src !== FALLBACK_IMAGE
+    ) {
+      target.dataset.arnFallback = '1';
       target.src = FALLBACK_IMAGE;
     }
   },

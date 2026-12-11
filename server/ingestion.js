@@ -44,34 +44,34 @@ export function determineCategory(title, description, fallbackCategory = 'World'
   return fallbackCategory || 'World';
 }
 
-// Fallback images per editorial beat
-function getBeatImage(category) {
+// Verified fallback images per editorial beat (only used if both RSS and page og:image fail)
+export function getBeatImage(category) {
   switch (category) {
-    case 'National':
-      return 'https://images.unsplash.com/photo-1618828665033-4f02332a7535?auto=format&fit=crop&w=1200&q=80';
     case 'Air & Aerospace':
       return 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80';
     case 'Defense & Security':
       return 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80';
-    case 'Geopolitics':
-      return 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80';
     case 'Economy':
-      return 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80';
-    case 'Climate & Tech':
-      return 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80';
     case 'Analysis':
       return 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80';
+    case 'Climate & Tech':
+      return 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80';
     case 'Investigation':
       return 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80';
+    case 'National':
+    case 'Geopolitics':
     default:
-      return 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1200&q=80';
+      return 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80';
   }
 }
 
+export function isFallbackStockImage(url) {
+  return !url || url.startsWith('https://images.unsplash.com/');
+}
+
 // Decode XML/HTML character entities. Feeds commonly HTML-encode URLs (e.g.
-// Guardian image URLs arrive as `...jpg?width=140&amp;quality=85`), which turns a
-// signed image request into an invalid one that returns 401. `&amp;` is decoded
-// last so an encoded ampersand never triggers a double decode.
+// Guardian & Al Jazeera URLs arrive with `&amp;`), which turns a signed image
+// request into an invalid one. `&amp;` is decoded last so double-decoding never occurs.
 function decodeEntities(str) {
   if (!str) return str;
   return str
@@ -87,49 +87,210 @@ function decodeEntities(str) {
 }
 
 // Pull the CDATA or plain-text capture out of a tag match. Uses ?? (not ||) so
-// an empty CDATA body such as <description><![CDATA[]]></description> stays as
-// an empty string instead of falling through to the undefined plain-text group
-// and crashing the whole feed parse.
+// an empty CDATA body stays empty instead of falling through.
 function matchText(match, stripHtml = false) {
   if (!match) return '';
   let value = match[1] ?? match[2] ?? '';
-  if (stripHtml) value = value.replace(/<[^>]+>/g, '');
-  return decodeEntities(value.trim());
+  if (stripHtml) value = value.replace(/<[^>]+>/g, ' ');
+  return decodeEntities(value.replace(/\s+/g, ' ').trim());
+}
+
+function isLikelyLogoOrPixel(url) {
+  if (!url || typeof url !== 'string') return true;
+  if (url.startsWith('data:') || url.length < 12) return true;
+  return /(?:^|\/|_|-)(?:logo|favicon|site-icon|apple-touch-icon|punch-logo|1x1|pixel|spacer|blank|spinner|loader|avatar|emoji)(?:[._/-]|$)/i.test(url)
+    || /s\.w\.org\/images\/core\/emoji/i.test(url)
+    || /gravatar\.com/i.test(url);
+}
+
+export function upgradeImageUrl(url) {
+  if (!url) return null;
+  let cleaned = decodeEntities(url.trim());
+  if (cleaned.startsWith('//')) cleaned = `https:${cleaned}`;
+  // Upgrade tiny BBC RSS thumbnails (240px / 320px / 480px) to sharp 976px HD
+  cleaned = cleaned.replace(
+    /^(https:\/\/ichef\.bbci\.co\.uk\/ace\/standard\/)(?:240|320|480)(\/)/i,
+    '$1976$2'
+  );
+  return cleaned;
+}
+
+function needsOgImageUpgrade(url) {
+  if (!url) return true;
+  if (isLikelyLogoOrPixel(url)) return true;
+  // Guardian RSS sends tiny 140px signed thumbnails; article og:image gives full 1200px signed photo
+  if (/i\.guim\.co\.uk\/.*width=140\b/i.test(url)) return true;
+  return false;
+}
+
+function normalizeCandidateUrl(rawUrl, baseUrl = null) {
+  if (!rawUrl) return null;
+  const decoded = decodeEntities(rawUrl.trim());
+  if (!decoded || isLikelyLogoOrPixel(decoded)) return null;
+  try {
+    const resolved = baseUrl ? new URL(decoded, baseUrl).toString() : decoded;
+    if (!/^https?:\/\//i.test(resolved)) return null;
+    return upgradeImageUrl(resolved);
+  } catch {
+    return null;
+  }
+}
+
+// Extract the best real image URL from an RSS <item> across media:content,
+// media:thumbnail, enclosure, content:encoded, and description HTML.
+function extractRssImage(itemXml, itemLink) {
+  // 1. Inspect <media:content>, <media:thumbnail>, <enclosure> tags (single or double quotes)
+  const mediaTags = itemXml.matchAll(/<(?:media:content|media:thumbnail|enclosure)\b([^>]*)>/gi);
+  for (const tagMatch of mediaTags) {
+    const attrs = tagMatch[1] || '';
+    const urlMatch = attrs.match(/\burl\s*=\s*(['"])([^'"]+)\1/i);
+    if (!urlMatch) continue;
+    const rawUrl = urlMatch[2];
+    const isImageAttr =
+      /\bmedium\s*=\s*(['"])image\1/i.test(attrs) ||
+      /\btype\s*=\s*(['"])image\/[^'"]+\1/i.test(attrs) ||
+      /\.(?:jpg|jpeg|png|webp|avif|gif)(?:[?#]|$)/i.test(rawUrl) ||
+      /(?:ichef\.bbci\.co\.uk|images\.mktw\.net|i\.guim\.co\.uk|static01\.nyt\.com|npr\.brightspotcdn\.com|s\.france24\.com|e3\.365dm\.com|wp-content\/uploads)/i.test(rawUrl);
+    if (!isImageAttr) continue;
+    const candidate = normalizeCandidateUrl(rawUrl, itemLink);
+    if (candidate) return candidate;
+  }
+
+  // 2. Inspect <content:encoded> and <description> HTML <img> tags
+  const contentBlocks = [];
+  const encodedMatch = itemXml.match(/<content:encoded>(?:<!\[CDATA\[([\s\S]*?)\]\]>|([\s\S]*?))<\/content:encoded>/i);
+  if (encodedMatch) contentBlocks.push(encodedMatch[1] ?? encodedMatch[2] ?? '');
+  const descMatch = itemXml.match(/<description>(?:<!\[CDATA\[([\s\S]*?)\]\]>|([\s\S]*?))<\/description>/i);
+  if (descMatch) contentBlocks.push(descMatch[1] ?? descMatch[2] ?? '');
+
+  for (const rawHtml of contentBlocks) {
+    if (!rawHtml) continue;
+    // Decode entities when publishers escape <img> tags inside XML text
+    const html = rawHtml.includes('&lt;img') ? decodeEntities(rawHtml) : rawHtml;
+    const imgTags = html.matchAll(/<img\b([^>]*)>/gi);
+    for (const imgMatch of imgTags) {
+      const attrs = imgMatch[1] || '';
+      if (/\b(?:width|height)\s*=\s*(['"])1\1/i.test(attrs)) continue;
+      const srcMatch =
+        attrs.match(/\b(?:data-src|data-lazy-src|src)\s*=\s*(['"])([^'"]+)\1/i);
+      if (srcMatch) {
+        const candidate = normalizeCandidateUrl(srcMatch[2], itemLink);
+        if (candidate) return candidate;
+      }
+    }
+  }
+
+  return null;
+}
+
+// Fetch the article webpage and extract og:image or twitter:image when the RSS
+// feed lacks an image (e.g. Al Jazeera, Punch, Daily Trust, Arise, Nairametrics)
+// or only supplies a tiny thumbnail (Guardian 140px).
+export async function fetchPageOgImage(articleUrl) {
+  if (!articleUrl || !/^https?:\/\//i.test(articleUrl)) return null;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6500);
+
+  try {
+    const res = await fetch(articleUrl, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+      },
+      signal: controller.signal
+    });
+    if (!res.ok) return null;
+
+    // Only read head portion of HTML for speed
+    const html = (await res.text()).slice(0, 80000);
+    const patterns = [
+      /<meta[^>]+(?:property|name)\s*=\s*(['"])(?:og:image:secure_url|og:image|twitter:image:src|twitter:image)\1[^>]+content\s*=\s*(['"])([^'"]+)\2/i,
+      /<meta[^>]+content\s*=\s*(['"])([^'"]+)\1[^>]+(?:property|name)\s*=\s*(['"])(?:og:image:secure_url|og:image|twitter:image:src|twitter:image)\3/i
+    ];
+
+    for (let i = 0; i < patterns.length; i++) {
+      const match = html.match(patterns[i]);
+      if (match) {
+        const raw = i === 0 ? match[3] : match[2];
+        const candidate = normalizeCandidateUrl(raw, articleUrl);
+        if (candidate) return candidate;
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+// Extract clean, real body paragraphs from <content:encoded> when present,
+// removing HTML boilerplate and WordPress syndication footers.
+function extractRealParagraphs(itemXml, description, sourceName) {
+  const encodedMatch = itemXml.match(/<content:encoded>(?:<!\[CDATA\[([\s\S]*?)\]\]>|([\s\S]*?))<\/content:encoded>/i);
+  const rawHtml = encodedMatch ? (encodedMatch[1] ?? encodedMatch[2] ?? '') : '';
+
+  const paragraphs = [];
+  if (rawHtml) {
+    const cleanedHtml = rawHtml
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<style[\s\S]*?<\/style>/gi, '')
+      .replace(/<figure[\s\S]*?<\/figure>/gi, '');
+
+    const pMatches = cleanedHtml.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi);
+    for (const pm of pMatches) {
+      const text = decodeEntities(pm[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+      if (!text || text.length < 30) continue;
+      if (/^The post .* appeared first on /i.test(text)) continue;
+      if (/^Read More:/i.test(text)) continue;
+      if (!paragraphs.includes(text)) paragraphs.push(text);
+      if (paragraphs.length >= 6) break;
+    }
+  }
+
+  const cleanDesc = (description || '')
+    .replace(/The post .* appeared first on .*$/i, '')
+    .replace(/Read More:\s*https?:\/\/\S+/gi, '')
+    .trim();
+
+  if (paragraphs.length === 0 && cleanDesc) {
+    paragraphs.push(cleanDesc);
+  } else if (cleanDesc && paragraphs[0] && !paragraphs[0].includes(cleanDesc.slice(0, 40))) {
+    paragraphs.unshift(cleanDesc);
+  }
+
+  return {
+    subtitle: cleanDesc ? cleanDesc.slice(0, 220) + (cleanDesc.length > 220 ? '...' : '') : `${sourceName} wire dispatch`,
+    paragraphs: paragraphs.slice(0, 6)
+  };
 }
 
 // Native RSS Parser
 function parseRss(xml, defaultCategory, sourceName, authorId, fixedCategory = false) {
   const items = [];
   const itemMatches = xml.matchAll(/<item[\s\S]*?<\/item>/gi);
-  
+
   for (const match of itemMatches) {
     const itemXml = match[0];
     const titleMatch = itemXml.match(/<title>(?:<!\[CDATA\[([\s\S]*?)\]\]>|([\s\S]*?))<\/title>/i);
     const descMatch = itemXml.match(/<description>(?:<!\[CDATA\[([\s\S]*?)\]\]>|([\s\S]*?))<\/description>/i);
     const linkMatch = itemXml.match(/<link>(?:<!\[CDATA\[([\s\S]*?)\]\]>|([\s\S]*?))<\/link>/i);
     const dateMatch = itemXml.match(/<pubDate>([\s\S]*?)<\/pubDate>/i);
-    const mediaMatch = itemXml.match(/url="([^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"/i);
 
     const title = matchText(titleMatch);
     const description = matchText(descMatch, true);
     const link = matchText(linkMatch);
     const pubDateStr = dateMatch ? dateMatch[1].trim() : new Date().toUTCString();
-    
-    // Automatically classify beat based on content keywords. Nigerian national
-    // feeds pass fixedCategory so their coverage stays on the National beat
-    // instead of being scattered by geopolitical/economic keywords.
+
     const category = fixedCategory ? defaultCategory : determineCategory(title, description, defaultCategory);
+    const imageUrl = extractRssImage(itemXml, link);
+    const { subtitle, paragraphs } = extractRealParagraphs(itemXml, description, sourceName);
 
-    // Default fallback image if none in feed
-    let imageUrl = mediaMatch ? decodeEntities(mediaMatch[1]) : null;
-    if (!imageUrl) {
-      imageUrl = getBeatImage(category);
-    }
-
-    if (title && description && link) {
+    if (title && link && paragraphs.length > 0) {
       items.push({
         title,
-        description,
+        description: subtitle,
+        paragraphs,
         link,
         pubDateStr,
         imageUrl,
@@ -147,7 +308,7 @@ function parseRss(xml, defaultCategory, sourceName, authorId, fixedCategory = fa
 // Every authorId below must exist in the staff table (see db.js) to satisfy the
 // articles.author_id foreign key constraint.
 const WIRE_FEEDS = [
-  // --- Nigeria National Desk (ARN is a Nigerian news organisation) ---
+  // --- Nigeria National Desk ---
   {
     url: 'https://punchng.com/feed/',
     category: 'National',
@@ -300,15 +461,15 @@ const WIRE_FEEDS = [
     authorId: 'staff-wire-bbc'
   },
   {
-    url: 'https://feeds.bloomberg.com/markets/news.rss',
+    url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114',
     category: 'Economy',
-    sourceName: 'Bloomberg Markets Wire',
+    sourceName: 'CNBC Global Wire',
     authorId: 'staff-wire-economy'
   },
   {
-    url: 'https://feeds.a.dj.com/rss/RSSMarketsMain.xml',
+    url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664',
     category: 'Economy',
-    sourceName: 'Wall Street Journal Markets Wire',
+    sourceName: 'CNBC Markets Wire',
     authorId: 'staff-wire-economy'
   },
   {
@@ -397,7 +558,7 @@ async function fetchFeedItems(feed) {
 
   try {
     const res = await fetch(feed.url, {
-      headers: { 'User-Agent': 'AirRealNews/2.0 (Automated Ingestion Feed)' },
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AirRealNews/2.0)' },
       signal: controller.signal
     });
 
@@ -428,7 +589,6 @@ function toIsoDate(pubDateStr) {
 // Persist a parsed wire item into both the live desk and the articles table.
 // Recency is taken from the feed's real published date so an old story is never
 // presented as if it were just published.
-// Returns { article: boolean, wire: boolean } indicating what was newly inserted.
 async function persistItem(item) {
   const ingestedAt = new Date();
   const publishedAt = toIsoDate(item.pubDateStr);
@@ -446,7 +606,7 @@ async function persistItem(item) {
     `).run(
       wireId,
       gmtTime,
-      'Just now',
+      'Live',
       item.title,
       item.description.slice(0, 220) + (item.description.length > 220 ? '...' : ''),
       item.sourceName,
@@ -461,9 +621,21 @@ async function persistItem(item) {
   }
 
   // 2. Articles Table (if not exists)
-  const existingArticle = await db.prepare('SELECT id FROM articles WHERE title = ? OR source_url = ?').get(item.title, item.link);
+  const existingArticle = await db.prepare('SELECT id, image_url FROM articles WHERE title = ? OR source_url = ?').get(item.title, item.link);
   if (!existingArticle) {
+    let finalImageUrl = item.imageUrl;
+    if (needsOgImageUpgrade(finalImageUrl)) {
+      const ogImage = await fetchPageOgImage(item.link);
+      if (ogImage) finalImageUrl = ogImage;
+    }
+    if (!finalImageUrl || isLikelyLogoOrPixel(finalImageUrl)) {
+      finalImageUrl = getBeatImage(item.category);
+    }
+
     const artId = `arn-wire-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+    const wordCount = item.paragraphs.join(' ').split(/\s+/).length;
+    const readMinutes = Math.max(2, Math.min(8, Math.ceil(wordCount / 180)));
+
     await db.prepare(`
       INSERT INTO articles (
         id, title, subtitle, category, image_url, image_caption, published_at,
@@ -473,40 +645,42 @@ async function persistItem(item) {
     `).run(
       artId,
       item.title,
-      item.description.slice(0, 180) + '...',
+      item.description,
       item.category,
-      item.imageUrl,
-      `Source Feed: ${item.sourceName}`,
+      finalImageUrl,
+      `${item.sourceName} photo dispatch`,
       publishedAt,
-      '3 min read',
+      `${readMinutes} min read`,
       item.authorId,
       0,
       0,
-      JSON.stringify([
-        `Ingested live from ${item.sourceName} automated syndicate feed.`,
-        'Verified for international accuracy and relevance.'
-      ]),
-      JSON.stringify([
-        item.description,
-        `This dispatch was ingested in real time from the ${item.sourceName} global wire feed for Air Real News readers. For complete syndicated coverage and primary documentation, view the original source report via the wire dispatch link below.`
-      ]),
-      '3:15',
+      JSON.stringify([]),
+      JSON.stringify(item.paragraphs),
+      `${readMinutes}:00`,
       0,
-      JSON.stringify([item.category, item.sourceName, 'Live Wire']),
+      JSON.stringify([item.category, item.sourceName]),
       item.link,
       item.sourceName,
       ingestedAt.toISOString()
     );
     inserted.article = true;
+  } else if (isFallbackStockImage(existingArticle.image_url) || needsOgImageUpgrade(existingArticle.image_url)) {
+    // Opportunistically upgrade existing fallback/low-res images if matched in a live feed
+    let upgradedImage = item.imageUrl;
+    if (needsOgImageUpgrade(upgradedImage)) {
+      upgradedImage = (await fetchPageOgImage(item.link)) || upgradedImage;
+    }
+    if (upgradedImage && !isFallbackStockImage(upgradedImage) && !isLikelyLogoOrPixel(upgradedImage)) {
+      await db.prepare('UPDATE articles SET image_url = ? WHERE id = ?').run(upgradedImage, existingArticle.id);
+    }
   }
 
   return inserted;
 }
 
-// Run async tasks with a bounded concurrency. Persisting a wire item costs
-// several database round trips, so processing them serially would make a full
-// ingestion cycle far too slow for a serverless function.
+// Run async tasks with a bounded concurrency.
 async function mapWithConcurrency(items, limit, worker) {
+  if (!items.length) return [];
   const results = new Array(items.length);
   let nextIndex = 0;
 
@@ -524,7 +698,6 @@ async function mapWithConcurrency(items, limit, worker) {
 export async function ingestLiveFeeds() {
   console.log(`[ARN Ingestion] Fetching ${WIRE_FEEDS.length} live wire feeds across all editorial beats...`);
 
-  // Fetch every feed in parallel so a growing source list stays fast.
   const settled = await Promise.allSettled(WIRE_FEEDS.map(fetchFeedItems));
 
   const items = [];
@@ -544,7 +717,7 @@ export async function ingestLiveFeeds() {
   let newArticlesCount = 0;
   let newWireCount = 0;
 
-  const outcomes = await mapWithConcurrency(uniqueItems, 10, persistItem);
+  const outcomes = await mapWithConcurrency(uniqueItems, 8, persistItem);
   for (const { article, wire } of outcomes) {
     if (article) newArticlesCount++;
     if (wire) newWireCount++;

@@ -1,10 +1,103 @@
 import { db } from './db.js';
-import { ingestLiveFeeds } from './ingestion.js';
+import { ingestLiveFeeds, upgradeImageUrl } from './ingestion.js';
 import { verifyPassword, hashPassword, generateToken, verifyToken } from './auth.js';
 
-// Note: feed ingestion is triggered by the Vercel Cron job (/api/cron/ingest)
-// or on demand via POST /api/ingest. A long-running setInterval cannot survive
-// in a serverless function, so no background timer is registered here.
+// In-process freshness check so local servers and warm instances automatically
+// pull fresh RSS feeds if the database has gone stale (> 15 minutes).
+let _autoIngestInFlight = null;
+let _lastAutoIngestCheck = 0;
+const AUTO_INGEST_INTERVAL_MS = 15 * 60 * 1000;
+
+async function maybeTriggerAutoIngest() {
+  const now = Date.now();
+  if (_autoIngestInFlight || now - _lastAutoIngestCheck < 60 * 1000) return;
+  _lastAutoIngestCheck = now;
+
+  try {
+    const latest = await db.prepare(
+      "SELECT COALESCE(MAX(created_at), '') as latest FROM articles WHERE source_url IS NOT NULL"
+    ).get();
+    const latestTs = latest?.latest ? new Date(latest.latest).getTime() : 0;
+    if (!latestTs || isNaN(latestTs) || now - latestTs > AUTO_INGEST_INTERVAL_MS) {
+      _autoIngestInFlight = ingestLiveFeeds()
+        .catch((err) => console.warn('[ARN Auto-Ingest] Background sync note:', err.message))
+        .finally(() => {
+          _autoIngestInFlight = null;
+        });
+      // If DB currently has no wire articles at all, wait briefly so first load has real data
+      if (!latestTs) {
+        await _autoIngestInFlight;
+      }
+    }
+  } catch (err) {
+    console.warn('[ARN Auto-Ingest] Check skipped:', err.message);
+  }
+}
+
+// Live ADS-B Flight Telemetry Cache (60-second TTL)
+let _telemetryCache = { data: [], updatedAt: 0 };
+const TELEMETRY_CACHE_MS = 60 * 1000;
+
+async function fetchLiveAdsbTelemetry() {
+  const now = Date.now();
+  if (_telemetryCache.data.length > 0 && now - _telemetryCache.updatedAt < TELEMETRY_CACHE_MS) {
+    return _telemetryCache.data;
+  }
+
+  const sectors = [
+    { url: 'https://api.adsb.lol/v2/lat/51.47/lon/-0.45/dist/180', corridor: 'North Atlantic / UK Radar (EGLL)' },
+    { url: 'https://api.adsb.lol/v2/lat/40.64/lon/-73.78/dist/150', corridor: 'US East Coast / Atlantic Entry (KJFK)' },
+    { url: 'https://api.adsb.lol/v2/lat/6.58/lon/3.32/dist/250', corridor: 'West Africa / Gulf of Guinea (DNMM)' },
+  ];
+
+  const collected = [];
+  const results = await Promise.allSettled(
+    sectors.map(async (sector) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const res = await fetch(sector.url, {
+          headers: { 'User-Agent': 'AirRealNews/2.0' },
+          signal: controller.signal
+        });
+        if (!res.ok) return [];
+        const json = await res.json();
+        const acList = Array.isArray(json.ac) ? json.ac : [];
+        return acList
+          .filter((a) => a.flight && a.flight.trim().length >= 3 && typeof a.alt_baro === 'number' && a.alt_baro >= 15000 && a.gs)
+          .slice(0, 3)
+          .map((a) => {
+            const callsign = a.flight.trim();
+            const altFt = Math.round(a.alt_baro);
+            const speedKt = Math.round(a.gs);
+            const squawk = a.squawk || '2000';
+            return {
+              flight: callsign,
+              airline: a.ownOp || (a.r ? `Reg ${a.r}` : 'Commercial Carrier'),
+              route: a.r ? `${a.r} (${sector.corridor.match(/\(([^)]+)\)/)?.[1] || 'ADS-B'})` : sector.corridor,
+              aircraft: a.t || 'Commercial Jet',
+              altitude: `${altFt.toLocaleString()} ft (FL${Math.round(altFt / 100)})`,
+              speed: `${speedKt} kts`,
+              corridor: sector.corridor,
+              squawk: String(squawk),
+              status: altFt >= 30000 ? 'Protected Corridor' : 'Standard Transit'
+            };
+          });
+      } finally {
+        clearTimeout(timer);
+      }
+    })
+  );
+
+  for (const r of results) {
+    if (r.status === 'fulfilled') collected.push(...r.value);
+  }
+
+  if (collected.length > 0) {
+    _telemetryCache = { data: collected.slice(0, 6), updatedAt: now };
+  }
+  return _telemetryCache.data;
+}
 
 // Helper to parse JSON body. Serverless platforms (Vercel) pre-parse the request
 // body into req.body, in which case the raw stream is already consumed.
@@ -79,7 +172,7 @@ function formatArticle(row) {
     title: row.title,
     subtitle: row.subtitle || undefined,
     category: row.category,
-    imageUrl: row.image_url,
+    imageUrl: upgradeImageUrl(row.image_url) || row.image_url,
     imageCaption: row.image_caption || undefined,
     publishedAt: formatLiveTimeAgo(row.published_at || row.created_at),
     readTime: row.read_time || '3 min read',
@@ -143,7 +236,7 @@ export async function handleApiRequest(req, res) {
         staff: staffCount,
         liveWire: wireCount,
         users: userCount,
-        hybridFeed: 'Active (Global Multi-Source Wire: BBC, Al Jazeera, Guardian, Bloomberg, Defense & Aerospace)',
+        hybridFeed: 'Active (Global Multi-Source Wire: BBC, Al Jazeera, Guardian, CNBC, Defense & Aerospace, Nigeria National)',
         timestamp: new Date().toISOString()
       }));
       return;
@@ -446,6 +539,7 @@ export async function handleApiRequest(req, res) {
     // ----------------------------------------------------
     if (pathname === '/api/articles') {
       if (method === 'GET') {
+        await maybeTriggerAutoIngest();
         const q = urlObj.searchParams.get('q');
         const category = urlObj.searchParams.get('category');
         const isBreaking = urlObj.searchParams.get('breaking');
@@ -870,12 +964,16 @@ export async function handleApiRequest(req, res) {
     }
 
     // ----------------------------------------------------
-    // 9. TELEMETRY API
+    // 9. TELEMETRY API (DB overrides + live ADS-B transponder data)
     // ----------------------------------------------------
     if (pathname === '/api/telemetry' && method === 'GET') {
-      const rows = await db.prepare('SELECT * FROM telemetry').all();
+      const [rows, liveAdsb] = await Promise.all([
+        db.prepare('SELECT * FROM telemetry').all(),
+        fetchLiveAdsbTelemetry().catch(() => [])
+      ]);
+      const combined = rows.length > 0 ? rows : liveAdsb;
       res.statusCode = 200;
-      res.end(JSON.stringify(rows));
+      res.end(JSON.stringify(combined));
       return;
     }
 

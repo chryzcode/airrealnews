@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Search, X, Clock, ArrowRight, Tag } from 'lucide-react';
 import { Article } from '../types/news';
+import { getSafeArticleImage, handleImageError } from '../utils/imageFallback';
 
 interface SearchModalProps {
   onClose: () => void;
@@ -118,8 +119,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 className="flex items-start space-x-4 p-3 rounded-sm hover:bg-gray-50 dark:hover:bg-neutral-800/60 cursor-pointer transition-colors border border-transparent hover:border-wapo-rule dark:hover:border-neutral-700 group"
               >
                 <img
-                  src={article.imageUrl}
+                  src={getSafeArticleImage(article.imageUrl, article.category)}
                   alt={article.title}
+                  onError={handleImageError(article.category)}
                   className="w-20 h-20 sm:w-24 sm:h-24 rounded-sm object-cover shrink-0 bg-neutral-200 dark:bg-neutral-800"
                 />
                 <div className="flex-1 min-w-0">

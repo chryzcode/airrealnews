@@ -20,6 +20,7 @@ import { Footer } from './components/Footer';
 import * as api from './services/api';
 import { Article, AdCampaign, StaffMember, LiveUpdate } from './types/news';
 import { Bookmark, Clock, ArrowRight, Database, Radio, Check, Flame } from 'lucide-react';
+import { getSafeArticleImage, handleImageError } from './utils/imageFallback';
 
 export const App: React.FC = () => {
   // Real Backend State
@@ -401,8 +402,9 @@ export const App: React.FC = () => {
                         <div>
                           <div className="aspect-[16/10] overflow-hidden bg-neutral-800 relative">
                             <img
-                              src={article.imageUrl}
+                              src={getSafeArticleImage(article.imageUrl, article.category)}
                               alt={article.title}
+                              onError={handleImageError(article.category)}
                               className="w-full h-full object-cover transform transition-transform group-hover:scale-105"
                             />
                             <span className="absolute top-3 left-3 bg-neutral-900 text-white text-[10px] font-bold uppercase px-2 py-0.5 rounded-sm border border-neutral-700">
@@ -448,8 +450,9 @@ export const App: React.FC = () => {
                     <div>
                       <div className="aspect-[16/10] overflow-hidden bg-neutral-800 relative">
                         <img
-                          src={article.imageUrl}
+                          src={getSafeArticleImage(article.imageUrl, article.category)}
                           alt={article.title}
+                          onError={handleImageError(article.category)}
                           className="w-full h-full object-cover transform transition-transform group-hover:scale-105"
                         />
                         <div className="absolute top-3 left-3 flex items-center space-x-1.5">
@@ -548,8 +551,11 @@ export const App: React.FC = () => {
               onOpenArticle={(art) => setSelectedArticle(art)}
             />
 
-            {/* 7. ARN Live Video & Broadcast Hub */}
+            {/* 7. ARN Live Briefing & Wire Desk */}
             <VideoBroadcastHub
+              articles={articles}
+              liveUpdates={liveUpdates}
+              onOpenArticle={(art) => setSelectedArticle(art)}
               onOpenLiveModal={() => setIsLiveModalOpen(true)}
             />
 
@@ -604,6 +610,9 @@ export const App: React.FC = () => {
 
       {isLiveModalOpen && (
         <LiveBroadcastModal
+          articles={articles}
+          liveUpdates={liveUpdates}
+          onOpenArticle={(art) => setSelectedArticle(art)}
           onClose={() => setIsLiveModalOpen(false)}
         />
       )}

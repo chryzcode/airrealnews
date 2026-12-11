@@ -141,7 +141,7 @@ const SEED_STAFF = [
     'Syndicated International Newsfeed',
     'London Bureau',
     'syndicated@bbci.co.uk',
-    'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=200&q=80',
+    'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=200&q=80',
     'Automated real-time international news wire feed ingested and verified by ARN.',
     24
   ],
@@ -171,7 +171,7 @@ const SEED_STAFF = [
     'Economy & Markets Dispatches',
     'International Wire',
     'markets-wire@airrealnews.org',
-    'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=200&q=80',
+    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=200&q=80',
     'Real-time market, business, and macro-economy dispatches aggregated from leading financial wires.',
     22
   ],
@@ -201,7 +201,7 @@ const SEED_STAFF = [
     'Nigerian National Newsfeed',
     'Lagos National Bureau',
     'nigeria-wire@airrealnews.org',
-    'https://images.unsplash.com/photo-1618828665033-4f02332a7535?auto=format&fit=crop&w=200&q=80',
+    'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=200&q=80',
     'Automated real-time Nigerian national news aggregation from leading national outlets across the federation.',
     28
   ],
@@ -211,7 +211,7 @@ const SEED_STAFF = [
     'Nigerian Business & Markets Dispatches',
     'Lagos Business Bureau',
     'nigeria-business-wire@airrealnews.org',
-    'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=200&q=80',
+    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=200&q=80',
     'Automated Nigerian business, markets, and macro-economy dispatches from leading financial wires.',
     14
   ],

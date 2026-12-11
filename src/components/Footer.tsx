@@ -67,22 +67,22 @@ export const Footer: React.FC<FooterProps> = ({
 
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div className="p-3 bg-neutral-50 dark:bg-neutral-800/60 rounded-sm border border-neutral-200 dark:border-neutral-700">
-              <span className="text-[10px] uppercase font-bold text-neutral-400">Bureau Chief</span>
+              <span className="text-[10px] uppercase font-bold text-neutral-400">Desk Classification</span>
               <p className="font-bold text-neutral-900 dark:text-white mt-1">{chief}</p>
             </div>
             <div className="p-3 bg-neutral-50 dark:bg-neutral-800/60 rounded-sm border border-neutral-200 dark:border-neutral-700">
-              <span className="text-[10px] uppercase font-bold text-neutral-400">Secure Dispatch Wire</span>
+              <span className="text-[10px] uppercase font-bold text-neutral-400">Bureau Dispatch Wire</span>
               <p className="font-mono text-wapo-blue font-bold mt-1">{contact}</p>
             </div>
           </div>
 
           <div>
-            <h6 className="font-bold text-xs uppercase tracking-wider text-neutral-500 mb-1">Operational Mandate & Beats</h6>
+            <h6 className="font-bold text-xs uppercase tracking-wider text-neutral-500 mb-1">Editorial Beats</h6>
             <p className="text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">{focus}</p>
           </div>
 
           <div className="p-3 bg-red-50 dark:bg-red-950/30 rounded-sm border border-red-200 dark:border-red-900/50 text-xs text-red-700 dark:text-red-300">
-            <strong>24/7 Verified Ingestion:</strong> All dispatches from this bureau undergo cryptographic transponder and document verification prior to wire publication.
+            <strong>24/7 Wire Coverage:</strong> Dispatches routed through this desk combine accredited newsroom reporting and syndicated real-time wire feeds.
           </div>
         </div>
       )
@@ -411,7 +411,7 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-2 text-neutral-600 dark:text-neutral-400">
               <li>
                 <button
-                  onClick={() => handleOpenBureau('London', 'Farnborough Aerospace Park & Westminster Press Gallery', 'Marcus Sterling', 'Aviation security, defense acquisitions, and transatlantic flight corridors.', 'london-desk@airrealnews.org')}
+                  onClick={() => handleOpenBureau('London', 'Farnborough Aerospace Park & Westminster Press Gallery', 'International Aviation & Policy Desk', 'Aviation security, defense acquisitions, and transatlantic flight corridors.', 'london-desk@airrealnews.org')}
                   className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   London (Farnborough / Westminster)
@@ -419,7 +419,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => handleOpenBureau('Geneva', 'Palais des Nations & ICAO Transit Liaison Centre', 'Elena Vance', 'Multilateral airspace treaties, demilitarized humanitarian flight paths, and UN transit law.', 'geneva-desk@airrealnews.org')}
+                  onClick={() => handleOpenBureau('Geneva', 'Palais des Nations & ICAO Transit Liaison Centre', 'Multilateral Treaties Desk', 'Multilateral airspace treaties, humanitarian flight paths, and UN transit law.', 'geneva-desk@airrealnews.org')}
                   className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Geneva (Palais des Nations)
@@ -427,7 +427,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => handleOpenBureau('Washington, D.C.', 'National Press Building & FAA Briefing Desk', 'David Thorne', 'North American civil airspace safety, aerospace industrial policy, and regulatory accords.', 'dc-desk@airrealnews.org')}
+                  onClick={() => handleOpenBureau('Washington, D.C.', 'National Press Building & FAA Briefing Desk', 'North America Policy Desk', 'North American civil airspace safety, aerospace industrial policy, and regulatory accords.', 'dc-desk@airrealnews.org')}
                   className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Washington, D.C. (National Press)
@@ -435,7 +435,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => handleOpenBureau('Brussels', 'European Transport Bureau & Eurocontrol Liaison', 'Julian Croft', 'Cross-border radar verification, transponder cryptography, and illicit cargo sanctions.', 'brussels-desk@airrealnews.org')}
+                  onClick={() => handleOpenBureau('Brussels', 'European Transport Bureau & Eurocontrol Liaison', 'European Airspace Desk', 'Cross-border radar verification, avionics standards, and sanctions enforcement.', 'brussels-desk@airrealnews.org')}
                   className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Brussels (EU Transport Bureau)
@@ -443,7 +443,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => handleOpenBureau('Singapore', 'Changi Aviation Hub & Asia-Pacific Radar Node', 'Priya Nair', 'Pacific flight corridors, sustainable aviation fuels (SAF), and high-altitude jet streams.', 'singapore-desk@airrealnews.org')}
+                  onClick={() => handleOpenBureau('Singapore', 'Changi Aviation Hub & Asia-Pacific Radar Node', 'Asia-Pacific Aviation Desk', 'Pacific flight corridors, sustainable aviation fuels (SAF), and high-altitude routes.', 'singapore-desk@airrealnews.org')}
                   className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Singapore (Changi Aviation Hub)
@@ -451,7 +451,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => handleOpenBureau('Nairobi', 'East Africa Aviation Safety Hub', 'Amara Diop', 'Central and East African civilian airspace corridors and humanitarian relief logistics.', 'nairobi-desk@airrealnews.org')}
+                  onClick={() => handleOpenBureau('Nairobi', 'East Africa Aviation Safety Hub', 'East Africa Regional Desk', 'Central and East African civilian airspace corridors and regional relief logistics.', 'nairobi-desk@airrealnews.org')}
                   className="hover:text-wapo-blue hover:underline text-left transition-colors"
                 >
                   Nairobi (East Africa Desk)

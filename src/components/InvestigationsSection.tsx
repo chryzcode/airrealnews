@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, ArrowRight, Clock } from 'lucide-react';
 import { Article } from '../types/news';
+import { getSafeArticleImage, handleImageError } from '../utils/imageFallback';
 
 interface InvestigationsSectionProps {
   articles: Article[];
@@ -38,8 +39,9 @@ export const InvestigationsSection: React.FC<InvestigationsSectionProps> = ({
             onClick={() => onOpenArticle(mainInvestigation)}
           >
             <img
-              src={mainInvestigation.imageUrl}
+              src={getSafeArticleImage(mainInvestigation.imageUrl, mainInvestigation.category)}
               alt={mainInvestigation.title}
+              onError={handleImageError(mainInvestigation.category)}
               className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />

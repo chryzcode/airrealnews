@@ -34,7 +34,7 @@ export const AdBanner: React.FC<AdBannerProps> = ({
               Advertisement
             </span>
             <span className="font-semibold text-neutral-700 dark:text-neutral-300">
-              Partner with Air Real News — Reach 2.4M Aerospace, Defense &amp; Geopolitical Decision Makers
+              Partner with Air Real News — Commercial Sponsorship &amp; Global Dispatch Placement
             </span>
           </div>
           {onOpenAdCMS && (
