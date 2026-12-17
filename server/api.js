@@ -484,6 +484,37 @@ export async function handleApiRequest(req, res) {
       return;
     }
 
+    // Reset another account's password (CEO or Editor). Useful when a staff
+    // member has forgotten their passphrase and cannot use self-service change.
+    if (pathname.startsWith('/api/auth/users/') && pathname.endsWith('/reset-password') && method === 'POST') {
+      const auth = getAuth(req);
+      if (!auth || (auth.role !== 'ceo' && auth.role !== 'editor')) {
+        res.statusCode = 403;
+        res.end(JSON.stringify({ error: 'Access forbidden. CEO or Editor credentials required to reset passwords.' }));
+        return;
+      }
+
+      const userId = pathname.replace('/api/auth/users/', '').replace('/reset-password', '');
+      const { newPassword } = await getJsonBody(req);
+      if (!newPassword || newPassword.length < 6) {
+        res.statusCode = 400;
+        res.end(JSON.stringify({ error: 'New password must be at least 6 characters.' }));
+        return;
+      }
+
+      const target = await db.prepare('SELECT id FROM users WHERE id = ?').get(userId);
+      if (!target) {
+        res.statusCode = 404;
+        res.end(JSON.stringify({ error: 'User account not found' }));
+        return;
+      }
+
+      await db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hashPassword(newPassword), userId);
+      res.statusCode = 200;
+      res.end(JSON.stringify({ success: true, message: 'Password reset successfully.' }));
+      return;
+    }
+
     // Delete user account (CEO only)
     if (pathname.startsWith('/api/auth/users/') && method === 'DELETE') {
       const auth = getAuth(req);

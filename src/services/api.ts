@@ -143,6 +143,19 @@ export async function deleteUser(userId: string): Promise<{ success: boolean }> 
   return res.json();
 }
 
+export async function resetUserPassword(userId: string, newPassword: string): Promise<{ success: boolean; message: string }> {
+  const res = await fetch(`${BASE_URL}/auth/users/${userId}/reset-password`, {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ newPassword }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to reset password');
+  }
+  return res.json();
+}
+
 // ----------------------------------------------------
 // ARTICLES APIs
 // ----------------------------------------------------

@@ -111,6 +111,10 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
   const [pwMsg, setPwMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [statusNotice, setStatusNotice] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
+  // ADMIN PASSWORD RESET (for a selected staff account)
+  const [resetTarget, setResetTarget] = useState<string | null>(null);
+  const [resetPasswordValue, setResetPasswordValue] = useState('');
+
   const triggerNotice = (text: string, type: 'success' | 'error' = 'success') => {
     setStatusNotice({ text, type });
     setTimeout(() => setStatusNotice(null), 3500);
@@ -324,6 +328,22 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
       setNextPassword('');
     } catch (err: any) {
       setPwMsg({ type: 'error', text: err.message || 'Passphrase change failed.' });
+    }
+  };
+
+  // Handle Admin Password Reset for another staff account
+  const handleResetUserPassword = async (userId: string, username: string) => {
+    if (resetPasswordValue.length < 6) {
+      triggerNotice('New passphrase must be at least 6 characters.', 'error');
+      return;
+    }
+    try {
+      await api.resetUserPassword(userId, resetPasswordValue);
+      triggerNotice(`Passphrase reset for "${username}".`);
+      setResetTarget(null);
+      setResetPasswordValue('');
+    } catch (err: any) {
+      triggerNotice(err.message || 'Failed to reset passphrase', 'error');
     }
   };
 
@@ -1252,7 +1272,7 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                             <th className="p-3">Role</th>
                             <th className="p-3">Email</th>
                             <th className="p-3">Last Active</th>
-                            {isCeo && <th className="p-3 text-right">Action</th>}
+                            {canManageAds && <th className="p-3 text-right">Action</th>}
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-neutral-900">
@@ -1280,16 +1300,52 @@ export const StaffCMSModal: React.FC<StaffCMSModalProps> = ({
                               <td className="p-3 text-neutral-400 text-[11px]">
                                 {u.lastLogin ? new Date(u.lastLogin).toLocaleString() : 'Never'}
                               </td>
-                              {isCeo && (
+                              {canManageAds && (
                                 <td className="p-3 text-right">
-                                  {u.id !== currentUser.id && (
-                                    <button
-                                      onClick={() => handleDeleteUserAccount(u.id, u.username)}
-                                      className="text-wapo-blue hover:text-wapo-blueDark p-1"
-                                      title="Remove staff account"
-                                    >
-                                      <Trash2 className="w-3.5 h-3.5" />
-                                    </button>
+                                  {resetTarget === u.id ? (
+                                    <div className="flex items-center justify-end space-x-1.5">
+                                      <input
+                                        type="text"
+                                        value={resetPasswordValue}
+                                        onChange={(e) => setResetPasswordValue(e.target.value)}
+                                        placeholder="New passphrase"
+                                        autoFocus
+                                        className="w-36 px-2 py-1 rounded-sm border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-mono text-[11px]"
+                                      />
+                                      <button
+                                        onClick={() => handleResetUserPassword(u.id, u.username)}
+                                        className="text-emerald-600 hover:text-emerald-700 p-1"
+                                        title="Save new passphrase"
+                                      >
+                                        <CheckCircle className="w-3.5 h-3.5" />
+                                      </button>
+                                      <button
+                                        onClick={() => { setResetTarget(null); setResetPasswordValue(''); }}
+                                        className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 p-1"
+                                        title="Cancel"
+                                      >
+                                        <X className="w-3.5 h-3.5" />
+                                      </button>
+                                    </div>
+                                  ) : (
+                                    <div className="flex items-center justify-end space-x-1">
+                                      <button
+                                        onClick={() => { setResetTarget(u.id); setResetPasswordValue(''); }}
+                                        className="text-wapo-blue hover:text-wapo-blueDark p-1"
+                                        title="Reset this account's passphrase"
+                                      >
+                                        <KeyRound className="w-3.5 h-3.5" />
+                                      </button>
+                                      {isCeo && u.id !== currentUser.id && (
+                                        <button
+                                          onClick={() => handleDeleteUserAccount(u.id, u.username)}
+                                          className="text-wapo-blue hover:text-wapo-blueDark p-1"
+                                          title="Remove staff account"
+                                        >
+                                          <Trash2 className="w-3.5 h-3.5" />
+                                        </button>
+                                      )}
+                                    </div>
                                   )}
                                 </td>
                               )}
